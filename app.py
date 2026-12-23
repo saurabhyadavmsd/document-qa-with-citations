@@ -72,15 +72,29 @@ def sync_uploads(files: list) -> None:
             st.session_state.uploads[file_id] = file.name
 
 
+def with_title(text: str) -> str:
+    """Show "Title (file)" in the headings of an overview."""
+    for file, title in state.qa.titles.items():
+        heading = f"**{escape_markdown(file)}**"
+        if title:
+            text = text.replace(heading, f"**{escape_markdown(title)}** ({escape_markdown(file)})")
+    return text
+
+
 def show_answer(answer: Answer) -> None:
     if answer.refused:
         st.warning(answer.text, icon="🤷")
         st.caption("Try naming a detail from the document, or ask: “Explain each document”.")
     else:
-        st.markdown(answer.text)
+        st.markdown(with_title(answer.text) if answer.reason == "overview" else answer.text)
         st.markdown("**Sources**")
+        pages: dict[tuple[str, int], list[str]] = {}
         for c in answer.citations:
-            st.markdown(f"[{c.number}] **{escape_markdown(c.file)}**, page {c.page}")
+            pages.setdefault((c.file, c.page), []).append(f"[{c.number}]")
+        for (file, page), numbers in pages.items():
+            title = state.qa.titles.get(file)
+            suffix = f" · {escape_markdown(title)}" if title else ""
+            st.markdown(f"{' '.join(numbers)} **{escape_markdown(file)}**, page {page}{suffix}")
     if answer.hits:
         label = "Passages used" if answer.reason == "overview" else "Retrieved chunks"
         with st.expander(f"{label} ({len(answer.hits)})"):

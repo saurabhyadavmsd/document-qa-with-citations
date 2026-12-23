@@ -78,7 +78,8 @@ flowchart LR
 No passage resembles the words "explain this paper", so similarity search cannot serve such a
 request. [`overview.py`](src/docqa/overview.py) recognises it and quotes key sentences from the
 abstract and the conclusion of each document instead, or from the first pages when it has neither. These
-quotes have file and page citations too. The results above do not cover this feature.
+quotes have file and page citations too. A request can name a document by words from its title,
+as in "explain the BERT paper". The results above do not cover this feature.
 
 **Two problems found on the way**
 

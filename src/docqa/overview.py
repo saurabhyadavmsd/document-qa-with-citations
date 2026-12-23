@@ -46,7 +46,10 @@ HEADING = r"(?:\b(?:\d{1,2}|[IVX]{1,5})\.?\s+)"
 ABSTRACT = re.compile(r"\b(?:ABSTRACT|Abstract)\b[\s:.—–-]*")
 CONCLUSION = re.compile(
     HEADING + r"(?:(?:DISCUSSION|Discussion|SUMMARY|Summary) (?:AND|and|&) )?"
-    r"(?:CONCLUSIONS?|Conclusions?|CONCLUDING REMARKS|Concluding [Rr]emarks)\b[\s:.]*"
+    r"(?:CONCLUSIONS?|Conclusions?|CONCLUDING REMARKS|Concluding [Rr]emarks)\b"
+    r"(?: (?:AND|and|&) (?:FUTURE|Future|LIMITATIONS|Limitations)"
+    r"(?: (?:WORK|Work|DIRECTIONS|Directions))?)?"
+    r"[\s:.]*"
 )
 ABSTRACT_END = re.compile(
     r"\b(?:INDEX TERMS|Index Terms|KEYWORDS|Keywords|Key words)\b|"
@@ -56,6 +59,15 @@ ABSTRACT_END = re.compile(
 CONCLUSION_END = re.compile(
     r"\b(?:REFERENCES|References|ACKNOWLEDGE?MENTS?|Acknowledge?ments?|APPENDIX|Appendix)\b"
 )
+# Printed on the page, but not part of what the paper says.
+PAGE_NOTE = re.compile(
+    r"\A\s*Published as a conference paper at [A-Z][A-Za-z]+ \d{4}\s*"
+    r"|[∗*†‡]\s?(?:Equal contribution|Corresponding author)\b[^.]*\."
+)
+
+
+def _tokens(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", re.sub(r"['’]", "", text.lower()))
 
 
 def _known_word(token: str) -> str:
@@ -65,27 +77,34 @@ def _known_word(token: str) -> str:
     return next(iter(get_close_matches(token, REQUEST | DOCUMENT, n=1, cutoff=0.85)), token)
 
 
-def overview_files(question: str, files: list[str]) -> list[str]:
+def overview_files(question: str, titles: dict[str, str]) -> list[str]:
     """Files to sum up, or an empty list when this is an ordinary question.
 
-    Every word must be in the lists above or be part of a file name. One other word, as in
+    `titles` maps each file name to the title printed in the document. Every word must be in
+    the lists above, or name a document by its file name or title. One other word, as in
     "explain the attention mechanism", makes it an ordinary question.
     """
-    names = {f: set(re.findall(r"[a-z0-9]+", f.lower())) for f in files}
+    files = list(titles)
+    names = {f: _tokens(f) for f in files}
     in_names = set().union(*names.values())
-    tokens = re.findall(r"[a-z0-9]+", re.sub(r"['’]", "", question.lower()))
-    tokens = [t if t in in_names else _known_word(t) for t in tokens]
+    tokens = [t if t in in_names else _known_word(t) for t in _tokens(question)]
     if not any(t in REQUEST for t in tokens):
         return []
     if rest := [t for t in tokens if t not in KNOWN]:
-        return [f for f in files if all(t in names[f] for t in rest)]
+        if found := [f for f in files if set(rest) <= set(names[f])]:
+            return found
+        # A title word alone is not enough: "explain attention" may well be a real question,
+        # but "explain the attention paper" is not.
+        if any(t in DOCUMENT for t in tokens):
+            return [f for f in files if set(rest) <= set(_tokens(titles[f]))]
+        return []
     # "Explain the contract" means contract.pdf when there is such a file.
     named = [f for f in files if any(t in DOCUMENT - {"pdf"} and t in names[f] for t in tokens)]
     return named or files
 
 
 def _excerpt(page: Page, start: int, end: re.Pattern) -> Hit:
-    text = page.text[start:]
+    text = PAGE_NOTE.sub("", page.text[start:])
     if stop := end.search(text):
         text = text[: stop.start()]
     if len(text) > EXCERPT_CHARS:
@@ -93,7 +112,7 @@ def _excerpt(page: Page, start: int, end: re.Pattern) -> Hit:
     return Hit(Chunk(f"{page.file}:p{page.page}:overview{start}", page.file, page.page, text), 1.0)
 
 
-def overview_excerpts(pages: list[Page]) -> list[Hit]:
+def overview_excerpts(pages: list[Page], limit: int = 3) -> list[Hit]:
     """The abstract and the conclusion, or the opening pages when there are none."""
     excerpts = []
     for page in pages[:3]:
@@ -108,4 +127,5 @@ def overview_excerpts(pages: list[Page]) -> list[Hit]:
                 excerpts.append(_excerpt(pages[i + 1], 0, CONCLUSION_END))
             break
     excerpts = [e for e in excerpts if len(e.chunk.text.split()) >= 5]
-    return excerpts or [_excerpt(page, 0, CONCLUSION_END) for page in pages[:3]]
+    excerpts = excerpts or [_excerpt(page, 0, CONCLUSION_END) for page in pages[:3]]
+    return excerpts[:limit]

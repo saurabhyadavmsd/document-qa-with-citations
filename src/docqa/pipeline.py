@@ -7,7 +7,7 @@ from typing import Protocol
 from .config import REFUSAL, Settings
 from .embeddings import Embedder
 from .generate import Citation, Draft
-from .ingest import Page, chunk_pages, extract_pages
+from .ingest import Page, chunk_pages, extract_pages, extract_title
 from .overview import overview_excerpts, overview_files
 from .store import Hit, VectorStore
 
@@ -41,6 +41,7 @@ class DocumentQA:
         self.embedder = embedder
         self.store = VectorStore(embedder)
         self.pages: dict[str, list[Page]] = {}
+        self.titles: dict[str, str] = {}
 
     def add_pdf(self, data: bytes, file: str) -> tuple[int, int]:
         """Index one PDF and return (pages with text, chunks)."""
@@ -54,17 +55,20 @@ class DocumentQA:
         self.remove_pdf(file)  # uploading a new version replaces the old one
         self.store.add(chunks)
         self.pages[file] = pages
+        self.titles[file] = extract_title(data)
         return len(pages), len(chunks)
 
     def remove_pdf(self, file: str) -> None:
         self.store.remove_file(file)
         self.pages.pop(file, None)
+        self.titles.pop(file, None)
 
     def ask(self, question: str, generator: Generator) -> Answer:
         start = time.perf_counter()
-        files = overview_files(question, list(self.pages))
+        files = overview_files(question, self.titles)
         if files:
-            hits = [e for f in files for e in overview_excerpts(self.pages[f])]
+            limit = 3 if len(files) == 1 else 2  # keeps an overview of many files short
+            hits = [e for f in files for e in overview_excerpts(self.pages[f], limit)]
         else:
             hits = self.store.search(question, self.settings.top_k, self.settings.hybrid)
         retrieval_ms = (time.perf_counter() - start) * 1000

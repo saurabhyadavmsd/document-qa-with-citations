@@ -12,10 +12,11 @@ from docqa.generate import (
     ExtractiveGenerator,
     GenerationError,
     cost_usd,
+    is_whole_sentence,
     missing_names,
 )
-from docqa.ingest import Chunk
-from docqa.overview import overview_files
+from docqa.ingest import Chunk, Page
+from docqa.overview import overview_excerpts, overview_files
 from docqa.pipeline import DocumentQA
 from docqa.querylog import log_query
 from docqa.store import Hit
@@ -142,7 +143,7 @@ explain in simple english
 
 @pytest.mark.parametrize("question", BROAD.strip().splitlines())
 def test_everyday_wordings_are_broad_requests(question):
-    assert overview_files(question, ["zoo.pdf", "tax.pdf"]) == ["zoo.pdf", "tax.pdf"]
+    assert overview_files(question, {"zoo.pdf": "", "tax.pdf": ""}) == ["zoo.pdf", "tax.pdf"]
 
 
 SPECIFIC = """
@@ -160,21 +161,55 @@ who wrote this paper
 
 @pytest.mark.parametrize("question", SPECIFIC.strip().splitlines())
 def test_other_questions_are_not_taken_for_overviews(question):
-    assert overview_files(question, ["zoo.pdf"]) == []
+    assert overview_files(question, {"zoo.pdf": ""}) == []
 
 
 def test_evaluation_questions_are_not_taken_for_overviews():
     data = json.loads((Path(__file__).parents[1] / "evals" / "questions.json").read_text("utf-8"))
-    files = ["rag.pdf", "lost-in-the-middle.pdf", "hyde.pdf", "ragas.pdf", "crag.pdf"]
+    names = ["rag.pdf", "lost-in-the-middle.pdf", "hyde.pdf", "ragas.pdf", "crag.pdf"]
+    files = dict.fromkeys(names, "Retrieval-Augmented Generation for Language Models")
     questions = [q["question"] for split in data.values() for kind in split.values() for q in kind]
     assert len(questions) == 46
     assert [q for q in questions if overview_files(q, files)] == []
 
 
 def test_a_document_word_can_pick_the_file():
-    files = ["contract.pdf", "paper-one.pdf"]
+    files = {"contract.pdf": "", "paper-one.pdf": ""}
     assert overview_files("Explain the contract", files) == ["contract.pdf"]
-    assert overview_files("Explain each document", files) == files
+    assert overview_files("Explain each document", files) == list(files)
+
+
+@pytest.mark.parametrize(
+    ("text", "whole"),
+    [
+        ("We propose a new method for this.", True),
+        ("tuning the weights is left for later.", False),
+        ("The method works well on the", False),
+        ("Is there a better way? 4) Finally, we look at rank.", False),
+    ],
+)
+def test_overviews_quote_whole_sentences_only(text, whole):
+    assert is_whole_sentence(text) is whole
+
+
+def test_overview_leaves_out_page_notes():
+    pages = [
+        Page("a.pdf", 1, "Abstract We propose a tiny model for cats. ∗Equal contribution. Fin."),
+        Page("a.pdf", 2, "6 CONCLUSION AND FUTURE WORK We showed that tiny models work on"),
+        Page("a.pdf", 3, "Published as a conference paper at ICLR 2022 all cats. Dogs are next."),
+    ]
+    texts = [hit.chunk.text for hit in overview_excerpts(pages)]
+    assert "Equal contribution" not in texts[0]
+    assert texts[1].startswith("We showed")
+    assert texts[2].startswith("all cats")
+
+
+def test_a_paper_can_be_named_by_its_title():
+    files = {"1706.pdf": "Attention Is All You Need", "1810.pdf": "BERT: Pre-training"}
+    assert overview_files("explain the bert paper", files) == ["1810.pdf"]
+    assert overview_files("Summarize the attention paper", files) == ["1706.pdf"]
+    assert overview_files("explain attention", files) == []
+    assert overview_files("explain the gpt paper", files) == []
 
 
 def test_overview_of_several_files_is_grouped_by_file(qa, embedder, make_pdf):

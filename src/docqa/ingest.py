@@ -50,6 +50,29 @@ def page_text(page: pymupdf.Page) -> str:
     return "\n".join(lines)
 
 
+def extract_title(data: bytes) -> str:
+    """The largest horizontal text on the first page, or "" when there is no clear title."""
+    with pymupdf.open(stream=data, filetype="pdf") as doc:
+        blocks = doc[0].get_text("dict", flags=pymupdf.TEXTFLAGS_TEXT)["blocks"]
+    lines = [
+        (
+            round(max(span["size"] for span in line["spans"])),
+            "".join(s["text"] for s in line["spans"]),
+        )
+        for block in blocks
+        for line in block["lines"]
+        if line["dir"][0] > 0.99  # arXiv prints its stamp sideways in the margin
+    ]
+    lines = [(size, text) for size, text in lines if text.strip()]
+    if len({size for size, _ in lines}) < 2:
+        return ""  # everything has the same size
+    largest = max(size for size, _ in lines)
+    text = "\n".join(text.strip() for size, text in lines if size == largest)
+    text = re.sub(r"(?<=[A-Z])-\n(?=[A-Z]{2})|(?<=[a-z])-\n(?=[a-z])", "", text)
+    title = " ".join(unicodedata.normalize("NFKC", text).split())
+    return title if 3 <= len(title) <= 200 else ""
+
+
 def extract_pages(data: bytes, file: str) -> list[Page]:
     try:
         doc = pymupdf.open(stream=data, filetype="pdf")

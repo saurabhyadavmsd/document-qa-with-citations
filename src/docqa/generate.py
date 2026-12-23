@@ -155,6 +155,12 @@ def split_sentences(text: str) -> list[str]:
     return [p.strip() for p in parts if len(p.split()) >= 5]
 
 
+def is_whole_sentence(text: str) -> bool:
+    """False for text cut off by a page break, or running into the next item of a list."""
+    ends = re.search(r"[.!?]", text[-4:])
+    return bool(ends) and not text[0].islower() and not re.search(r"[.!?] \d{1,2}\) ", text)
+
+
 def escape_markdown(text: str) -> str:
     return re.sub(r"([\\`*_\[\]$~<>#|])", r"\\\1", text)
 
@@ -226,8 +232,7 @@ class ExtractiveGenerator:
         several_files = len({hit.chunk.file for hit in hits}) > 1
         citations, lines, file = CitationList(), [], None
         for hit in hits:
-            # A sentence without a full stop was cut off at the page end.
-            sentences = [s for s in split_sentences(hit.chunk.text) if re.search(r"[.!?]", s[-4:])]
+            sentences = [s for s in split_sentences(hit.chunk.text) if is_whole_sentence(s)]
             if not sentences:
                 continue
             vectors = self.embedder.embed(sentences)

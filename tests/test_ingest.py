@@ -1,7 +1,7 @@
 import pymupdf
 import pytest
 
-from docqa.ingest import Page, UnreadablePDF, chunk_pages, clean_text, extract_pages
+from docqa.ingest import Page, UnreadablePDF, chunk_pages, clean_text, extract_pages, extract_title
 
 
 def test_pages_keep_file_and_real_page_number(make_pdf):
@@ -10,6 +10,20 @@ def test_pages_keep_file_and_real_page_number(make_pdf):
         ("a.pdf", 1, "First page."),
         ("a.pdf", 3, "Third page."),
     ]
+
+
+def test_title_is_the_largest_text():
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        page.insert_text((50, 60), "LARGE LAN-", fontsize=18)
+        page.insert_text((50, 85), "GUAGE MODELS", fontsize=18)
+        page.insert_text((50, 120), "Jane Doe", fontsize=11)
+        page.insert_text((30, 500), "arXiv:1234", fontsize=22, rotate=90)
+        assert extract_title(doc.tobytes()) == "LARGE LANGUAGE MODELS"
+
+
+def test_no_title_when_all_text_has_one_size(make_pdf):
+    assert extract_title(make_pdf("Just a plain letter.")) == ""
 
 
 def test_clean_text_repairs_pdf_artifacts():
