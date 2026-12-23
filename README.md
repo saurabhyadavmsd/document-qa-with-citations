@@ -77,7 +77,7 @@ flowchart LR
 
 No passage resembles the words "explain this paper", so similarity search cannot serve such a
 request. [`overview.py`](src/docqa/overview.py) recognises it and quotes key sentences from the
-abstract and the conclusion instead, or from the first pages when a document has neither. These
+abstract and the conclusion of each document instead, or from the first pages when it has neither. These
 quotes have file and page citations too. The results above do not cover this feature.
 
 **Two problems found on the way**
@@ -133,7 +133,7 @@ a simulated API. None of the results above come from it.
 - In 7 of 20 cases the right chunk was found, but the quoted sentences did not contain the full
   expected answer. The retrieved chunks are always shown, so the user can check.
 - Near-topic questions can still get an unhelpful quote instead of "I don't know" (2 of 5).
-- Broad requests are recognised by a fixed list of English words.
+- Broad requests are recognised by fixed lists of English words, with small typos allowed.
 - "Correct" means that the expected key phrases are in the answer.
 - Scanned PDFs need OCR first. Every question stands alone, without chat history.
 

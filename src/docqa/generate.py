@@ -214,7 +214,7 @@ class ExtractiveGenerator:
         for i in best:
             hit, sentence = candidates[i]
             lines.append(f"- “{escape_markdown(sentence)}” [{citations.add(hit, sentence)}]")
-        return Draft("\n".join(lines), citations.items, self.model)
+        return Draft("\n".join(lines).strip(), citations.items, self.model)
 
     def overview(self, question: str, hits: list[Hit]) -> Draft:
         """Quote the key sentences of each excerpt, in reading order.
@@ -223,7 +223,8 @@ class ExtractiveGenerator:
         are most typical of the excerpt.
         """
         per_excerpt = max(2, 6 // len(hits)) if hits else 0
-        citations, lines = CitationList(), []
+        several_files = len({hit.chunk.file for hit in hits}) > 1
+        citations, lines, file = CitationList(), [], None
         for hit in hits:
             # A sentence without a full stop was cut off at the page end.
             sentences = [s for s in split_sentences(hit.chunk.text) if re.search(r"[.!?]", s[-4:])]
@@ -232,7 +233,10 @@ class ExtractiveGenerator:
             vectors = self.embedder.embed(sentences)
             key = np.array([bool(KEY_SENTENCE.search(s)) for s in sentences])
             best = np.argsort(-(vectors @ vectors.mean(axis=0) + key))[:per_excerpt]
+            if several_files and hit.chunk.file != file:
+                file = hit.chunk.file
+                lines.append(f"\n**{escape_markdown(file)}**\n")
             for i in sorted(best):
                 number = citations.add(hit, sentences[i])
                 lines.append(f"- “{escape_markdown(sentences[i])}” [{number}]")
-        return Draft("\n".join(lines), citations.items, self.model)
+        return Draft("\n".join(lines).strip(), citations.items, self.model)

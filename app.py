@@ -75,6 +75,7 @@ def sync_uploads(files: list) -> None:
 def show_answer(answer: Answer) -> None:
     if answer.refused:
         st.warning(answer.text, icon="🤷")
+        st.caption("Try naming a detail from the document, or ask: “Explain each document”.")
     else:
         st.markdown(answer.text)
         st.markdown("**Sources**")

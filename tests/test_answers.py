@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import anthropic
 import httpx2
@@ -115,11 +116,72 @@ def test_overview_can_name_a_file_and_needs_no_headings(qa, embedder, make_pdf):
     assert answer.refused
 
 
-@pytest.mark.parametrize(
-    "question", ["Explain quantum gravity", "Tell me about tax law", "paper", "What is this?"]
-)
+BROAD = """
+explain each paper
+explain every paper one by one
+explain all papers
+Explain papers
+explain the papper
+sumarize the documents
+Can you please summarise both documents briefly?
+give me a summary of each file
+what are these papers about?
+What's this about
+tell me about this paper in simple words
+help me understand this pdf
+main points of the paper
+key findings?
+What are the main contributions of this article?
+summary
+give me short explanation of the uploaded pdf
+what is the purpose of this study
+i want to understand this document
+explain in simple english
+"""
+
+
+@pytest.mark.parametrize("question", BROAD.strip().splitlines())
+def test_everyday_wordings_are_broad_requests(question):
+    assert overview_files(question, ["zoo.pdf", "tax.pdf"]) == ["zoo.pdf", "tax.pdf"]
+
+
+SPECIFIC = """
+Explain quantum gravity
+Tell me about tax law
+paper
+What is this?
+explain the attention mechanism
+summarize the penalty clause
+What is the main idea of relativity?
+How do I reset my router password?
+who wrote this paper
+"""
+
+
+@pytest.mark.parametrize("question", SPECIFIC.strip().splitlines())
 def test_other_questions_are_not_taken_for_overviews(question):
     assert overview_files(question, ["zoo.pdf"]) == []
+
+
+def test_evaluation_questions_are_not_taken_for_overviews():
+    data = json.loads((Path(__file__).parents[1] / "evals" / "questions.json").read_text("utf-8"))
+    files = ["rag.pdf", "lost-in-the-middle.pdf", "hyde.pdf", "ragas.pdf", "crag.pdf"]
+    questions = [q["question"] for split in data.values() for kind in split.values() for q in kind]
+    assert len(questions) == 46
+    assert [q for q in questions if overview_files(q, files)] == []
+
+
+def test_a_document_word_can_pick_the_file():
+    files = ["contract.pdf", "paper-one.pdf"]
+    assert overview_files("Explain the contract", files) == ["contract.pdf"]
+    assert overview_files("Explain each document", files) == files
+
+
+def test_overview_of_several_files_is_grouped_by_file(qa, embedder, make_pdf):
+    qa.add_pdf(make_pdf(*PAPER), "penguins.pdf")
+    text = qa.ask("explain each paper", ExtractiveGenerator(embedder)).text
+    assert text.index("**zoo.pdf**") < text.index("Lions") < text.index("**penguins.pdf**")
+    assert text.index("**penguins.pdf**") < text.index("krill is half")
 
 
 def test_missing_names():

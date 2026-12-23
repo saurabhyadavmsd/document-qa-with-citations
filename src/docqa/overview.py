@@ -5,24 +5,41 @@ app recognises these requests and reads the parts that sum a document up instead
 """
 
 import re
+from difflib import get_close_matches
 
 from .ingest import Chunk, Page
 from .store import Hit
 
+# Words that ask for an overview.
 REQUEST = set(
-    "explain summarize summarise summary overview describe about outline gist tldr discuss "
-    "introduce conclusion conclusions findings finding contribution contributions "
-    "takeaway takeaways topic idea ideas purpose".split()
+    "explain explains explained explaining explanation summarize summarise summarized summarised "
+    "summarizing summarising summary summaries overview overviews describe description about "
+    "outline gist tldr discuss introduce introduction conclusion conclusions conclude finding "
+    "findings contribution contributions takeaway takeaways highlights topic topics idea ideas "
+    "purpose goal understand recap abstract points".split()
 )
+# Words for the documents themselves.
+DOCUMENT = set(
+    "paper papers document documents doc docs pdf pdfs file files article articles text texts "
+    "report reports study studies research publication publications thesis book contract letter "
+    "content contents upload uploads".split()
+)
+# Words that do not change what is asked.
 FILLER = set(
-    "a an the this that these those it its my of in on for to from me us you i is are was does do "
-    "did can could would will please give tell show write get provide make what whats which how "
-    "and all full whole entire uploaded attached above short brief briefly quick quickly simple "
-    "simply terms detail details detailed main key central core overall general point points "
-    "paper papers document documents doc docs pdf pdfs file files article articles text report "
-    "reports study content contents research say says".split()
+    "a an the this that these those it its them they their there here my our your i we you u me us "
+    "of in on for to from with by at as and or also is are was were be do does did has have can "
+    "could would will should shall may please pls plz kindly just now hi hello hey ok thanks "
+    "give tell show write get provide make create want need like know let help read see "
+    "what whats which how who why say says said mean means going "
+    "all each every both any one ones two three four five several individual individually "
+    "separate separately respectively per full whole entire complete uploaded loaded attached "
+    "given provided above following first second last "
+    "short brief briefly quick quickly simple simply easy basic plain english language words word "
+    "sentence sentences line lines bullet paragraph way terms term detail details detailed depth "
+    "main major key central core important overall general generally basically point "
+    "something anything everything more some bit little".split()
 )
-MAX_FILES = 5
+KNOWN = REQUEST | DOCUMENT | FILLER
 EXCERPT_CHARS = 2500
 
 HEADING = r"(?:\b(?:\d{1,2}|[IVX]{1,5})\.?\s+)"
@@ -41,20 +58,30 @@ CONCLUSION_END = re.compile(
 )
 
 
+def _known_word(token: str) -> str:
+    """Correct a small typo, such as "papper" or "sumarize". Other words stay as they are."""
+    if token in KNOWN or len(token) < 5:
+        return token
+    return next(iter(get_close_matches(token, REQUEST | DOCUMENT, n=1, cutoff=0.85)), token)
+
+
 def overview_files(question: str, files: list[str]) -> list[str]:
     """Files to sum up, or an empty list when this is an ordinary question.
 
-    Every word must be a request word, a filler word or part of a file name. One other word,
-    as in "explain the attention mechanism", makes it an ordinary question.
+    Every word must be in the lists above or be part of a file name. One other word, as in
+    "explain the attention mechanism", makes it an ordinary question.
     """
-    tokens = re.findall(r"[a-z0-9]+", question.lower().replace("'", ""))
+    names = {f: set(re.findall(r"[a-z0-9]+", f.lower())) for f in files}
+    in_names = set().union(*names.values())
+    tokens = re.findall(r"[a-z0-9]+", re.sub(r"['’]", "", question.lower()))
+    tokens = [t if t in in_names else _known_word(t) for t in tokens]
     if not any(t in REQUEST for t in tokens):
         return []
-    rest = [t for t in tokens if t not in REQUEST | FILLER]
-    if not rest:
-        return files[:MAX_FILES]
-    names = {f: set(re.findall(r"[a-z0-9]+", f.lower())) for f in files}
-    return [f for f in files if all(t in names[f] for t in rest)][:MAX_FILES]
+    if rest := [t for t in tokens if t not in KNOWN]:
+        return [f for f in files if all(t in names[f] for t in rest)]
+    # "Explain the contract" means contract.pdf when there is such a file.
+    named = [f for f in files if any(t in DOCUMENT - {"pdf"} and t in names[f] for t in tokens)]
+    return named or files
 
 
 def _excerpt(page: Page, start: int, end: re.Pattern) -> Hit:
