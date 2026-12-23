@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/saurabhyadavmsd/document-qa-with-citations/actions/workflows/ci.yml/badge.svg)](https://github.com/saurabhyadavmsd/document-qa-with-citations/actions/workflows/ci.yml)
 
+**[Try the live app](https://saurabhyadavmsd-document-qa-with-citations-app-rhc6dq.streamlit.app)**
+
 Upload PDFs and ask questions about them. Every answer comes from the documents and names its
 file and page. When the evidence is weak, the app says "I don't know".
 
@@ -71,6 +73,13 @@ flowchart LR
 - The question names something that the retrieved chunks never mention, such as "Gemini".
 - An answer has no citation.
 
+**Broad requests**
+
+No passage resembles the words "explain this paper", so similarity search cannot serve such a
+request. [`overview.py`](src/docqa/overview.py) recognises it and quotes key sentences from the
+abstract and the conclusion instead, or from the first pages when a document has neither. These
+quotes have file and page citations too. The results above do not cover this feature.
+
 **Two problems found on the way**
 
 - MiniLM reads only 256 tokens and silently ignores the rest, so half of every 500-token chunk
@@ -124,6 +133,7 @@ a simulated API. None of the results above come from it.
 - In 7 of 20 cases the right chunk was found, but the quoted sentences did not contain the full
   expected answer. The retrieved chunks are always shown, so the user can check.
 - Near-topic questions can still get an unhelpful quote instead of "I don't know" (2 of 5).
+- Broad requests are recognised by a fixed list of English words.
 - "Correct" means that the expected key phrases are in the answer.
 - Scanned PDFs need OCR first. Every question stands alone, without chat history.
 

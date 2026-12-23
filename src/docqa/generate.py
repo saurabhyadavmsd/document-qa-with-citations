@@ -91,6 +91,9 @@ class ClaudeGenerator:
         self.model = model
         self.client = client or anthropic.Anthropic()
 
+    def overview(self, question: str, hits: list[Hit]) -> Draft:
+        return self.generate(question, hits)
+
     def generate(self, question: str, hits: list[Hit]) -> Draft:
         documents = [
             {
@@ -168,6 +171,15 @@ def missing_names(question: str, hits: list[Hit]) -> list[str]:
     return [n for n in names if n.lower().removesuffix("s") not in text]
 
 
+# Phrases with which authors say what they did or found.
+KEY_SENTENCE = re.compile(
+    r"\b(?:we|this (?:paper|study|work|article|report)|the results?|our results?)\b.{0,40}?"
+    r"\b(?:propos|introduc|present|show|find|found|demonstrat|stud(?:y|ies)|investigat|"
+    r"analy[sz]|develop|conclu|confirm|reveal|indicat)",
+    re.IGNORECASE,
+)
+
+
 class ExtractiveGenerator:
     """Quotes the sentences that match the question best, by meaning and by keywords.
 
@@ -202,4 +214,25 @@ class ExtractiveGenerator:
         for i in best:
             hit, sentence = candidates[i]
             lines.append(f"- “{escape_markdown(sentence)}” [{citations.add(hit, sentence)}]")
+        return Draft("\n".join(lines), citations.items, self.model)
+
+    def overview(self, question: str, hits: list[Hit]) -> Draft:
+        """Quote the key sentences of each excerpt, in reading order.
+
+        Sentences such as "we propose" or "the results show" come first, then the ones that
+        are most typical of the excerpt.
+        """
+        per_excerpt = max(2, 6 // len(hits)) if hits else 0
+        citations, lines = CitationList(), []
+        for hit in hits:
+            # A sentence without a full stop was cut off at the page end.
+            sentences = [s for s in split_sentences(hit.chunk.text) if re.search(r"[.!?]", s[-4:])]
+            if not sentences:
+                continue
+            vectors = self.embedder.embed(sentences)
+            key = np.array([bool(KEY_SENTENCE.search(s)) for s in sentences])
+            best = np.argsort(-(vectors @ vectors.mean(axis=0) + key))[:per_excerpt]
+            for i in sorted(best):
+                number = citations.add(hit, sentences[i])
+                lines.append(f"- “{escape_markdown(sentences[i])}” [{number}]")
         return Draft("\n".join(lines), citations.items, self.model)

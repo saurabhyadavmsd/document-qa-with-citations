@@ -14,6 +14,7 @@ from docqa.generate import (
     missing_names,
 )
 from docqa.ingest import Chunk
+from docqa.overview import overview_files
 from docqa.pipeline import DocumentQA
 from docqa.querylog import log_query
 from docqa.store import Hit
@@ -73,6 +74,52 @@ def test_answers_without_evidence_are_withheld(qa, text, reason):
 def test_new_version_of_a_file_replaces_the_old_one(qa, make_pdf):
     qa.add_pdf(make_pdf("The zoo is closed."), "zoo.pdf")
     assert len(qa.store) == 1
+
+
+PAPER = [
+    "A Study of Penguins. J. Doe. Abstract We study what penguins eat in winter. "
+    "We find that krill is half of their diet. 1 Introduction Penguins are birds that swim well.",
+    "2 Method We counted fish for ninety days near the coast.",
+    "3 Conclusion Penguins depend on krill during the winter months. References Doe 2020.",
+]
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "explain paper",
+        "What is this paper about?",
+        "Summarize penguins.pdf",
+        "What's the main idea",
+    ],
+)
+def test_broad_request_gets_a_cited_overview(embedder, make_pdf, question):
+    qa = DocumentQA(embedder, Settings())
+    qa.add_pdf(make_pdf(*PAPER), "penguins.pdf")
+    answer = qa.ask(question, ExtractiveGenerator(embedder))
+    assert (answer.refused, answer.reason) == (False, "overview")
+    assert {(c.file, c.page) for c in answer.citations} == {
+        ("penguins.pdf", 1),
+        ("penguins.pdf", 3),
+    }
+    assert "krill is half" in answer.text
+    assert "swim well" not in answer.text and "Doe 2020" not in answer.text
+
+
+def test_overview_can_name_a_file_and_needs_no_headings(qa, embedder, make_pdf):
+    qa.add_pdf(make_pdf("The rent is 900 euros and is due every month."), "lease.pdf")
+    answer = qa.ask("Explain the lease document", ExtractiveGenerator(embedder))
+    assert {c.file for c in answer.citations} == {"lease.pdf"}
+    qa.remove_pdf("lease.pdf")
+    answer = qa.ask("Explain the lease document", ExtractiveGenerator(embedder))
+    assert answer.refused
+
+
+@pytest.mark.parametrize(
+    "question", ["Explain quantum gravity", "Tell me about tax law", "paper", "What is this?"]
+)
+def test_other_questions_are_not_taken_for_overviews(question):
+    assert overview_files(question, ["zoo.pdf"]) == []
 
 
 def test_missing_names():

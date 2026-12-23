@@ -24,7 +24,8 @@ from docqa.ingest import UnreadablePDF  # noqa: E402
 from docqa.pipeline import Answer, DocumentQA  # noqa: E402
 from docqa.querylog import log_query  # noqa: E402
 
-EXAMPLES = [
+OVERVIEW = "Give me an overview of my documents"
+SAMPLE_QUESTIONS = [
     "How many Wikipedia pages were selected to construct the WikiEval dataset?",
     "What accuracy does the T5-based retrieval evaluator reach on PopQA?",
     "How do I reset my router password?",
@@ -63,7 +64,7 @@ def sync_uploads(files: list) -> None:
             del st.session_state.uploads[file_id]
             st.session_state.failed.pop(name, None)
             if st.session_state.documents.pop(name, None):
-                st.session_state.qa.store.remove_file(name)
+                st.session_state.qa.remove_pdf(name)
     for file_id, file in current.items():
         if file_id not in st.session_state.uploads:
             with st.spinner(f"Reading {file.name}…"):
@@ -80,12 +81,11 @@ def show_answer(answer: Answer) -> None:
         for c in answer.citations:
             st.markdown(f"[{c.number}] **{escape_markdown(c.file)}**, page {c.page}")
     if answer.hits:
-        with st.expander(f"Retrieved chunks ({len(answer.hits)})"):
+        label = "Passages used" if answer.reason == "overview" else "Retrieved chunks"
+        with st.expander(f"{label} ({len(answer.hits)})"):
             for hit in answer.hits:
-                st.markdown(
-                    f"**{escape_markdown(hit.chunk.file)}**, page {hit.chunk.page} · "
-                    f"similarity {hit.score:.2f}"
-                )
+                score = "" if answer.reason == "overview" else f" · similarity {hit.score:.2f}"
+                st.markdown(f"**{escape_markdown(hit.chunk.file)}**, page {hit.chunk.page}{score}")
                 st.text(hit.chunk.text)
     cost = "cost unknown" if answer.cost_usd is None else f"${answer.cost_usd:.4f}"
     st.caption(
@@ -135,7 +135,7 @@ with st.sidebar:
         times = [r["retrieval_ms"] + r["generation_ms"] for r in state.log]
         left, right = st.columns(2)
         left.metric("Questions", len(state.log))
-        right.metric("Refused", sum(r["outcome"] != "answered" for r in state.log))
+        right.metric("Refused", sum(r["refused"] for r in state.log))
         left.metric("Median time", f"{statistics.median(times):.0f} ms")
         right.metric("Total cost", f"${sum(costs):.4f}")
 
@@ -155,9 +155,10 @@ for message in state.messages:
 question = None
 if not state.documents:
     st.info("Upload a PDF or load the sample papers in the sidebar to start.", icon="👈")
-elif not state.messages and "rag.pdf" in state.documents:
+elif not state.messages:
     st.write("Try one of these:")
-    for example in EXAMPLES:
+    examples = [OVERVIEW, *(SAMPLE_QUESTIONS if "rag.pdf" in state.documents else [])]
+    for example in examples:
         if st.button(example):
             question = example
 

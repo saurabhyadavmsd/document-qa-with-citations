@@ -17,7 +17,11 @@ def log_query(answer: Answer, path: Path = LOG_PATH) -> dict:
         "time": datetime.now(UTC).isoformat(timespec="seconds"),
         "model": answer.model,
         "outcome": answer.reason,
-        "top_score": round(max((h.score for h in answer.hits), default=0.0), 3),
+        "refused": answer.refused,
+        # An overview does not search, so it has no similarity score.
+        "top_score": None
+        if answer.reason == "overview"
+        else round(max((h.score for h in answer.hits), default=0.0), 3),
         "retrieval_ms": round(answer.retrieval_ms, 1),
         "generation_ms": round(answer.generation_ms, 1),
         "input_tokens": answer.input_tokens,
