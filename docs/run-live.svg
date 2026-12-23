@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 180 48" role="img" aria-label="Run live">
+  <rect width="180" height="48" rx="8" fill="#c92a2a"/>
+  <path d="M38 15v18l15-9z" fill="#fff"/>
+  <text x="66" y="30.5" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#fff">Run live</text>
+</svg>

@@ -2,14 +2,17 @@
 
 [![CI](https://github.com/saurabhyadavmsd/document-qa-with-citations/actions/workflows/ci.yml/badge.svg)](https://github.com/saurabhyadavmsd/document-qa-with-citations/actions/workflows/ci.yml)
 
-**[Try the live app](https://saurabhyadavmsd-document-qa-with-citations-app-rhc6dq.streamlit.app)**
+[![Run live](docs/run-live.svg)](https://saurabhyadavmsd-document-qa-with-citations-app-rhc6dq.streamlit.app)
+
+The button opens the app in your browser. There is nothing to install, and sample papers are included.
+If the app is asleep, press the wake-up button and wait about a minute.
 
 Upload PDFs and ask questions about them. Every answer comes from the documents and names its
 file and page. When the evidence is weak, the app says "I don't know".
 
 It runs for free: no API key, no paid service, and your documents stay in memory.
 
-![An answer with its sources](docs/answer.png)
+[![An answer with its sources](docs/answer.png)](https://saurabhyadavmsd-document-qa-with-citations-app-rhc6dq.streamlit.app)
 
 ## Results
 
