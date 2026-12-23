@@ -1,0 +1,1223 @@
+{
+  "questions": 20,
+  "runs": [
+    {
+      "chunk_tokens": 300,
+      "search": "vector",
+      "chunks": 287,
+      "threshold": 0.37,
+      "retrieval": {
+        "hit_rate@1": 0.2,
+        "hit_rate@3": 0.45,
+        "hit_rate@5": 0.45,
+        "mrr@10": 0.333,
+        "hit_rate@2500_tokens": 0.5,
+        "ranks": {
+          "rag-1": 10,
+          "rag-2": null,
+          "rag-3": 9,
+          "rag-4": 2,
+          "rag-5": 3,
+          "litm-1": 2,
+          "litm-2": null,
+          "litm-3": 1,
+          "litm-4": 2,
+          "hyde-1": null,
+          "hyde-2": 1,
+          "hyde-3": null,
+          "hyde-4": 2,
+          "hyde-5": null,
+          "ragas-1": 8,
+          "ragas-2": 1,
+          "ragas-3": null,
+          "crag-1": 1,
+          "crag-2": null,
+          "crag-3": null
+        }
+      },
+      "extractive": {
+        "correct_answers": 0.5,
+        "faithfulness": 1,
+        "answer_relevance": 0.658,
+        "wrongly_refused": 0.0,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.8,
+        "retrieval_ms_median": 5.0,
+        "total_ms_median": 212.4,
+        "total_ms_max": 390.5,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "rag-1",
+            "correct": false,
+            "answer": "- “We use passages (chunks of at most 100 tokens) from Wikipedia as documents within our input contexts.” [1]\n- “Retrieval Ablations A key feature of RAG is learning to retrieve relevant information for the task.” [2]\n- “To collect k −1 distractor documents that do not contain the answer, we use a retrieval system (Contriever, fine-tuned on MS-MARCO; Izacard et al., 2021) to retrieve the k −1 Wikipedia chunks that are most relevant to the query and do not contain any of the NaturalQuestions-annotated answers.^2,^3 In the input context, the distractor documents are presented in order of decreasing relevance.^4 To modulate the position of relevant information within the input context, we adjust the order of the documents to change the position of the document that contains the answer (Figure 3).” [3]"
+          },
+          {
+            "id": "rag-2",
+            "correct": false,
+            "answer": "- “G Parameters Our RAG models contain the trainable parameters for the BERT-base query and document encoder of DPR, with 110M parameters each (although we do not train the document encoder ourselves) and 406M trainable parameters from BART-large, 406M parameters, making a total of 626M trainable 18” [1]\n- “Scripts to run experiments with RAG can be found at https://github.com/huggingface/transformers/ blob/master/examples/rag/README.md and an interactive demo of a RAG model can be found at https://huggingface.co/rag/ 2https://github.com/pytorch/fairseq 3https://github.com/huggingface/transformers 17” [2]\n- “For 3-way classification, RAG scores are within 4.3% of state-of-the-art models, which are complex pipeline systems with domain-specific architectures and substantial engineering, trained using intermediate retrieval supervision, which RAG does not require. 6” [3]"
+          },
+          {
+            "id": "rag-3",
+            "correct": false,
+            "answer": "- “Concretely, the top K documents are retrieved using the retriever, and then the generator produces a distribution for the next output token for each document, before marginalizing, and repeating the process with the following output token, Formally, we define: pRAG-Token(y\\|x) ≈ N Y i X z∈top-k(p(·\\|x)) pη(z\\|x)pθ(yi\\|x, z, y1:i−1) Finally, we note that RAG can be used for sequence classification tasks by considering the target class as a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent. 2.2 Retriever: DPR The retrieval component pη(z\\|x) is based on DPR \\[26\\].” [1]\n- “For 3-way classification, RAG scores are within 4.3% of state-of-the-art models, which are complex pipeline systems with domain-specific architectures and substantial engineering, trained using intermediate retrieval supervision, which RAG does not require. 6” [2]\n- “Later, we also show that RAG generations are more diverse than BART generations (see §4.5).” [3]"
+          },
+          {
+            "id": "rag-4",
+            "correct": true,
+            "answer": "- “Finally, we demonstrate that the non-parametric memory can be replaced to update the models’ knowledge as the world changes.^1 2 Methods We explore RAG models, which use the input sequence x to retrieve text documents z and use them as additional context when generating the target sequence y.” [1]\n- “Limitations While we primarily proposed to improve the RAG framework from a corrective perspective, how to detect and correct the wrong knowledge more accurately and effectively still requires further study.” [2]\n- “RAG systems are composed of a retrieval and an LLM based generation module, and provide LLMs with knowledge from a reference textual database, which enables them to act as a natural language layer between a user and textual databases, reducing the risk of hallucinations.” [3]"
+          },
+          {
+            "id": "rag-5",
+            "correct": true,
+            "answer": "- “We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERTq and the BART generator. 2.5 Decoding At test time, RAG-Sequence and RAG-Token require different ways to approximate arg maxy p(y\\|x).” [1]\n- “G Parameters Our RAG models contain the trainable parameters for the BERT-base query and document encoder of DPR, with 110M parameters each (although we do not train the document encoder ourselves) and 406M trainable parameters from BART-large, 406M parameters, making a total of 626M trainable 18” [2]\n- “Updating the document encoder BERTd during training is costly as it requires the document index to be periodically updated as REALM does during pre-training \\[20\\].” [3]"
+          },
+          {
+            "id": "litm-1",
+            "correct": false,
+            "answer": "- “Our analysis provides a better understanding of how language models use their input context and introduces new evaluation protocols for future longcontext models; to claim that a language model can robustly use information within long input contexts, it is necessary to show that its performance is minimally affected by the position of the relevant information in the input context (e.g., minimal difference in best- and worst-case performance).” [1]\n- “We find that changing the position of relevant information in the input context can substantially affect model performance, indicating that current language models do not robustly access and use information in long input contexts.” [2]\n- “We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts.” [3]"
+          },
+          {
+            "id": "litm-2",
+            "correct": true,
+            "answer": "- “1st 5th 10th 15th 20th Position of Document with the Answer 50 60 70 80 90 Accuracy 20 Total Retrieved Documents  (\\~4K tokens, 500 question sample) claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k gpt-4-0613 Figure 15: Although GPT-4 has higher absolute performance than other models, its performance still degrades when relevant information occurs in the middle of the input context.” [1]\n- “For example, GPT-3.5- Turbo’s multi-document QA performance can drop by more than 20%—in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closedbook performance; 56.1%).” [2]\n- “G.2 20 Total Retrieved Documents Model Index 0 Index 4 Index 9 Index 14 Index 19 Claude-1.3 59.9% 55.9% 56.8% 57.2% 60.1% Claude-1.3 (100K) 59.8% 55.9% 57.0% 57.4% 60.0% GPT-3.5-Turbo 75.8% 57.2% 53.8% 55.4% 63.2% GPT-3.5-Turbo (16K) 75.7% 57.3% 54.1% 55.4% 63.1% MPT-30B-Instruct 53.7% 51.8% 52.2% 52.7% 56.3% LongChat-13B (16K) 68.6% 57.4% 55.3% 52.5% 55.0% Table 6: Model performance when evaluated on the multi-document QA task with 20 total retrieved documents.” [3]"
+          },
+          {
+            "id": "litm-3",
+            "correct": true,
+            "answer": "- “Our synthetic key-value retrieval task shares similar goals with the Little Retrieval Test of Papailiopoulos et al.” [1]\n- “Although some models perform the synthetic key-value retrieval task perfectly, other models struggle to simply retrieve matching tokens that occur in the middle of their input context and continue to exhibit a U-shaped performance curve.” [2]\n- “We study this question with a synthetic key-value retrieval task, which is designed to provide a minimal testbed for the basic ability to retrieve matching tokens from an input context. 3.1 Experimental Setup In our synthetic key-value retrieval task, the inputs are (i) a string-serialized JSON object with k keyvalue pairs, where each of the keys and values are unique, randomly-generated UUIDs and (ii) a key within the aforementioned JSON object.” [3]"
+          },
+          {
+            "id": "litm-4",
+            "correct": true,
+            "answer": "- “For example, GPT-3.5- Turbo’s multi-document QA performance can drop by more than 20%—in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closedbook performance; 56.1%).” [1]\n- “We use the OpenAI API to experiment with GPT-3.5-Turbo and GPT-3.5-Turbo” [2]\n- “1st 5th 10th 15th 20th Position of Document with the Answer 50 60 70 80 90 Accuracy 20 Total Retrieved Documents  (\\~4K tokens, 500 question sample) claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k gpt-4-0613 Figure 15: Although GPT-4 has higher absolute performance than other models, its performance still degrades when relevant information occurs in the middle of the input context.” [3]"
+          },
+          {
+            "id": "hyde-1",
+            "correct": false,
+            "answer": "- “In comparison, the concept of relevance in HyDE is captured by an NLG model and the language generation process.” [1]\n- “At the very beginning of the life of the search system, serving queries using HyDE offers performance comparable to a fine-tuned model, which no other relevance-free model can offer.” [2]\n- “To better understand why language models struggle to robustly access and use information in their input contexts, we study the role of model architecture (decoder-only vs. encoder-decoder), queryaware contextualization, and instruction fine-tuning (§4).” [3]"
+          },
+          {
+            "id": "hyde-2",
+            "correct": true,
+            "answer": "- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [1]\n- “We sample from InstructGPT using the OpenAI playground default temperature of 0.7 for open-ended generations.” [2]\n- “We use the same experimental setup as §2.” [3]"
+          },
+          {
+            "id": "hyde-3",
+            "correct": false,
+            "answer": "- “In International Conference of the Cross-Language Evaluation Forum for European Languages, pages 222–228.” [1]\n- “6 Conclusion At the end of the paper, we encourage the readers to take a moment and reflect on the HyDE model.” [2]\n- “Nevertheless, in Table 3, we still find HyDE able to improve the mContriever model.” [3]"
+          },
+          {
+            "id": "hyde-4",
+            "correct": true,
+            "answer": "- “HyDE is only outperformed by BM25 on one dataset, TREC-Covid but with a tiny 0.2 margin; in comparison, the underlying Contriever underperforms by more than 50%.” [1]\n- “While unsupervised Contriever can underperform the classical BM25 approach, HyDE outperforms BM25 by large margins.” [2]\n- “The ANCE model shows better ndcg@10 numbers than HyDE but lower recall, suggesting it may be biased to a subset of queries and/or relevant documents. 4.3 Low Resource Retrieval In Table 2, we show retrieval results on lowresource tasks from BEIR.” [3]"
+          },
+          {
+            "id": "hyde-5",
+            "correct": false,
+            "answer": "- “Our experiments show that HyDE significantly outperforms the state-of-the-art unsupervised dense retriever Contriever and shows strong performance comparable to fine-tuned retrievers, across various tasks (e.g. web search, QA, fact verification) and languages (e.g. sw, ko, ja).^1 1 Introduction Dense retrieval (Lee et al., 2019; Karpukhin et al., 2020), the method of retrieving documents using semantic embedding similarities, has been shown successful across tasks like web search, question answering, and fact verification.” [1]\n- “6 Conclusion At the end of the paper, we encourage the readers to take a moment and reflect on the HyDE model.” [2]\n- “The heavy reliance of generation on the retrieved knowledge raises significant concerns about the model’s behavior and performance in scenarios where retrieval may fail or return inaccurate results (Shi et al., 2023).” [3]"
+          },
+          {
+            "id": "ragas-1",
+            "correct": false,
+            "answer": "- “For faithfulness, the RAGAs prediction are in general highly accurate.” [1]\n- “Our evaluation on WikiEval has shown that the predictions from RAGAs are closely aligned with human predictions, especially for faithfulness and answer relevance.” [2]\n- “Finally, we have also described RAGAs, our implementation of the three considered quality aspects.” [3]"
+          },
+          {
+            "id": "ragas-2",
+            "correct": true,
+            "answer": "- “To construct the dataset, we first selected 50 Wikipedia pages covering events that have happened since the start of 2022^5.” [1]\n- “Since we are not aware of any publicly available datasets that could be used for this purpose, we created a new dataset, which we refer to as WikiEval^4.” [2]\n- “Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.” [3]"
+          },
+          {
+            "id": "ragas-3",
+            "correct": false,
+            "answer": "- “The answer relevance score, AR, for question q is then computed as: AR = ^1 n n X i=1 sim(q, qi) (1) This metric evaluates how closely the generated answer aligns with the initial question or instruction.” [1]\n- “Finally, Context Relevance refers to the idea that the retrieved context should be focused, containing as little irrelevant information as possible.” [2]\n- “Context relevance The context c(q) is considered relevant to the extent that it exclusively contains information that is needed to answer the question.” [3]"
+          },
+          {
+            "id": "crag-1",
+            "correct": true,
+            "answer": "- “Based on these calculated relevance scores, a final judgment is made as to whether the retrieval is correct or not associated with the action trigger.” [1]\n- “Based on the aforementioned confidence score for each retrieved document, three types of actions are designed and triggered accordingly where the upper and lower thresholds are set.” [2]\n- “A retrieval evaluator is constructed to evaluate the relevance of the retrieved documents to the input, and estimate a confidence degree based on which different knowledge retrieval actions of {Correct, Incorrect, Ambiguous} can be triggered. every question, there are generally 10 documents retrieved.” [3]"
+          },
+          {
+            "id": "crag-2",
+            "correct": false,
+            "answer": "- “B.2 Implementation Details Retrieval Evaluator: We fine-tuned the retrieval evaluator based on the lightweight T5-large (Raffel et al., 2020) pre-trained model.” [1]\n- “Specifically, T5-large (Raffel et al., 2020) is adopted for initializing the retrieval evaluator and fine-tuned.” [2]\n- “The assessment accuracy on the PopQA dataset of our retrieval evaluator and the commercial LLM ChatGPT on the document retrieval results was shown in Table 4.” [3]"
+          },
+          {
+            "id": "crag-3",
+            "correct": true,
+            "answer": "- “With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents.” [1]\n- “Incorrect Besides, a retrieval is assumed Incorrect when the confidence scores of all retrieved documents are below the lower threshold.” [2]\n- “If so, it means that there are relevant documents in the retrieved results.” [3]"
+          }
+        ]
+      },
+      "calibration": {
+        "correct_answers": 0.5,
+        "faithfulness": 1,
+        "answer_relevance": 0.618,
+        "wrongly_refused": 0.0,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.75,
+        "retrieval_ms_median": 4.3,
+        "total_ms_median": 242.7,
+        "total_ms_max": 392.0,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "dev-1",
+            "correct": false,
+            "answer": "- “For all experiments, we use a single Wikipedia dump for our non-parametric knowledge source.” [1]\n- “RAG approaches state-of-the-art model performance, which is impressive given that (i) those models access gold passages with specific information required to generate the reference answer , (ii) many questions are unanswerable without the gold passages, and (iii) not all questions are answerable from Wikipedia alone.” [2]\n- “Acknowledgments The authors would like to thank the reviewers for their thoughtful and constructive feedback on this paper, as well as HuggingFace for their help in open-sourcing code to run RAG models.” [3]"
+          },
+          {
+            "id": "dev-2",
+            "correct": false,
+            "answer": "- “Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART.” [1]\n- “Later, we also show that RAG generations are more diverse than BART generations (see §4.5).” [2]\n- “RAG models generate more specific and factually accurate responses. ‘?’ indicates factually incorrect responses, \\* indicates partially correct responses.” [3]"
+          },
+          {
+            "id": "dev-3",
+            "correct": true,
+            "answer": "- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [1]\n- “Nevertheless, in Table 3, we still find HyDE able to improve the mContriever model.” [2]\n- “6 Conclusion At the end of the paper, we encourage the readers to take a moment and reflect on the HyDE model.” [3]"
+          },
+          {
+            "id": "dev-4",
+            "correct": false,
+            "answer": "- “Readers can refer to Appendix B.1 for more details. 5.2 Baselines We primarily compared CRAG with both approaches without and with retrieval, where the latter consists of standard RAG and advanced RAG.” [1]\n- “Finally, we have also described RAGAs, our implementation of the three considered quality aspects.” [2]\n- “For faithfulness, the RAGAs prediction are in general highly accurate.” [3]"
+          },
+          {
+            "id": "dev-5",
+            "correct": false,
+            "answer": "- “With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents.” [1]\n- “G Full Multi-Document Question Answering Results This section tabulates model performance when evaluated on the multi-document QA task with varying numbers of documents (Figure 5).” [2]\n- “To modulate the input context length in this task, we increase or decrease the number of retrieved documents that do not contain the answer (Figure 4).” [3]"
+          },
+          {
+            "id": "dev-6",
+            "correct": true,
+            "answer": "- “With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents.” [1]\n- “Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT to mimic the daily usage of search engine.” [2]\n- “In CRAG, a public and accessible commercial web search API is adopted to generate a series of URL links for every query.^2 Moreover, we utilize the URL links to navigate web pages, transcribe their content, and employ the same knowledge refinement method as Section 4.4 to derive the relevant web knowledge, namely external knowledge. 5 Experiments We conducted experiments to extensively demonstrate CRAG’s adaptability to RAG-based approaches and its generalizability across both shortand long-form generation tasks.” [3]"
+          },
+          {
+            "id": "dev-7",
+            "correct": true,
+            "answer": "- “Flan-T5-XXL is trained with a sequences of 512 tokens (encoder and decoder).” [1]\n- “1st 5th 10th Position of Document with the Answer 50 55 60 65 70 Accuracy 10 Total Retrieved Documents (\\~2K tokens) 1st 5th 10th 15th 20th Position of Document with the Answer 50 55 60 65 70 Accuracy 20 Total Retrieved Documents (\\~4K tokens) 1st 5th 10th 15th 20th 25th 30th Position of Document with the Answer 50 55 60 65 70 Accuracy 30 Total Retrieved Documents (\\~6K tokens) mpt-30b-instruct longchat-13b-16k flan-t5-xxl flan-ul2 Figure 8: When encoder-decoder models (Flan-UL2 and Flan-T5-XXL) evaluated on sequences that are shorter than their encoder’s training-time maximum sequence length (2048 and 512 tokens, respectively), they are relatively robust to changes in the position of relevant information within their input context (left subplot).” [2]\n- “We experiment with Flan-T5-XXL (Raffel et al., 2020; Chung et al., 2022) and Flan-UL2 (Tay et al., 2023).” [3]"
+          },
+          {
+            "id": "dev-8",
+            "correct": true,
+            "answer": "- “Jeopardy is an unusual format that consists of trying to guess an entity from a fact about that entity.” [1]\n- “Table 4: Human assessments for the Jeopardy Question Generation Task.” [2]\n- “For example, “The World Cup” is the answer to the question “In 1986 Mexico scored as the first country to host this international sports competition twice.” As Jeopardy questions are precise, factual statements, generating Jeopardy questions conditioned on their answer entities constitutes a challenging knowledge-intensive generation task.” [3]"
+          }
+        ]
+      }
+    },
+    {
+      "chunk_tokens": 300,
+      "search": "hybrid",
+      "chunks": 287,
+      "threshold": 0.37,
+      "retrieval": {
+        "hit_rate@1": 0.5,
+        "hit_rate@3": 0.55,
+        "hit_rate@5": 0.6,
+        "mrr@10": 0.561,
+        "hit_rate@2500_tokens": 0.8,
+        "ranks": {
+          "rag-1": 1,
+          "rag-2": 5,
+          "rag-3": 3,
+          "rag-4": 1,
+          "rag-5": 1,
+          "litm-1": 1,
+          "litm-2": 6,
+          "litm-3": 1,
+          "litm-4": 1,
+          "hyde-1": null,
+          "hyde-2": 1,
+          "hyde-3": null,
+          "hyde-4": 1,
+          "hyde-5": 8,
+          "ragas-1": 8,
+          "ragas-2": 1,
+          "ragas-3": null,
+          "crag-1": 1,
+          "crag-2": 6,
+          "crag-3": 10
+        }
+      },
+      "extractive": {
+        "correct_answers": 0.55,
+        "faithfulness": 1,
+        "answer_relevance": 0.646,
+        "wrongly_refused": 0.0,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.6,
+        "retrieval_ms_median": 5.0,
+        "total_ms_median": 205.8,
+        "total_ms_max": 569.7,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "rag-1",
+            "correct": true,
+            "answer": "- “To demonstrate, we build an index using the DrQA \\[5\\] Wikipedia dump from December 2016 and compare outputs from RAG using this index to the newer index from our main results (December 2018).” [1]\n- “Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.” [2]\n- “For Open MS-MARCO, where useful retrieved documents cannot always be retrieved, we observe that the model learns to always retrieve a particular set of documents for questions that are less likely to benefit from retrieval, suggesting that null document mechanisms may not be necessary for RAG.” [3]"
+          },
+          {
+            "id": "rag-2",
+            "correct": true,
+            "answer": "- “G Parameters Our RAG models contain the trainable parameters for the BERT-base query and document encoder of DPR, with 110M parameters each (although we do not train the document encoder ourselves) and 406M trainable parameters from BART-large, 406M parameters, making a total of 626M trainable 18” [1]\n- “We use BART-large \\[32\\], a pre-trained seq2seq transformer \\[58\\] with 400M parameters.” [2]\n- “We refer to the BART generator parameters θ as the parametric memory henceforth.” [3]"
+          },
+          {
+            "id": "rag-3",
+            "correct": false,
+            "answer": "- “In one approach, RAG-Sequence, the model uses the same document to predict each target token.” [1]\n- “In the following, we formally introduce both models and then describe the pη and pθ components, as well as the training and decoding procedure. 2.1 Models RAG-Sequence Model The RAG-Sequence model uses the same retrieved document to generate the complete sequence.” [2]\n- “Concretely, the top K documents are retrieved using the retriever, and then the generator produces a distribution for the next output token for each document, before marginalizing, and repeating the process with the following output token, Formally, we define: pRAG-Token(y\\|x) ≈ N Y i X z∈top-k(p(·\\|x)) pη(z\\|x)pθ(yi\\|x, z, y1:i−1) Finally, we note that RAG can be used for sequence classification tasks by considering the target class as a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent. 2.2 Retriever: DPR The retrieval component pη(z\\|x) is based on DPR \\[26\\].” [3]"
+          },
+          {
+            "id": "rag-4",
+            "correct": true,
+            "answer": "- “This shows we can update RAG’s world knowledge by simply replacing its non-parametric memory.” [1]\n- “Index hot-swapping An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time.” [2]\n- “We conducted an thorough investigation of the learned retrieval component, validating its effectiveness, and we illustrated how the retrieval index can be hot-swapped to update the model without requiring any retraining.” [3]"
+          },
+          {
+            "id": "rag-5",
+            "correct": false,
+            "answer": "- “We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERTq and the BART generator. 2.5 Decoding At test time, RAG-Sequence and RAG-Token require different ways to approximate arg maxy p(y\\|x).” [1]\n- “G Parameters Our RAG models contain the trainable parameters for the BERT-base query and document encoder of DPR, with 110M parameters each (although we do not train the document encoder ourselves) and 406M trainable parameters from BART-large, 406M parameters, making a total of 626M trainable 18” [2]\n- “This second step ground the generated document to the actual corpus, with the encoder’s dense bottleneck filtering out the incorrect details.” [3]"
+          },
+          {
+            "id": "litm-1",
+            "correct": true,
+            "answer": "- “Our analysis provides a better understanding of how language models use their input context and introduces new evaluation protocols for future longcontext models; to claim that a language model can robustly use information within long input contexts, it is necessary to show that its performance is minimally affected by the position of the relevant information in the input context (e.g., minimal difference in best- and worst-case performance).” [1]\n- “We find that changing the position of relevant information in the input context can substantially affect model performance, indicating that current language models do not robustly access and use information in long input contexts.” [2]\n- “1st 5th 10th 15th 20th Position of Document with the Answer 55 60 65 70 75 Accuracy 20 Total Retrieved Documents (\\~4K tokens) gpt-3.5-turbo-0613 gpt-3.5-turbo-0613 (closed-book) Figure 1: Changing the location of relevant information (in this case, the position of the passage that answers an input question) within the language model’s input context results in a U-shaped performance curve—models are better at using relevant information that occurs at the very beginning (primacy bias) or end of its input context (recency bias), and performance degrades significantly when models must access and use information located in the middle of its input context. relevant documents from a search engine, database query results, etc; Petroni et al., 2020; Ram et al., 2023; Shi et al., 2023; Mallen et al., 2023; Schick et al., 2023, inter alia).” [3]"
+          },
+          {
+            "id": "litm-2",
+            "correct": true,
+            "answer": "- “1st 5th 10th 15th 20th Position of Document with the Answer 50 60 70 80 90 Accuracy 20 Total Retrieved Documents  (\\~4K tokens, 500 question sample) claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k gpt-4-0613 Figure 15: Although GPT-4 has higher absolute performance than other models, its performance still degrades when relevant information occurs in the middle of the input context.” [1]\n- “For example, GPT-3.5- Turbo’s multi-document QA performance can drop by more than 20%—in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closedbook performance; 56.1%).” [2]\n- “G.1 10 Total Retrieved Documents Model Index 0 Index 4 Index 9 Claude-1.3 62.9% 58.3% 59.7% Claude-1.3 (100K) 63.1% 58.3% 59.7% GPT-3.5-Turbo 76.8% 61.2% 62.4% GPT-3.5-Turbo (16K) 76.9% 61.0% 62.5% MPT-30B-Instruct 60.2% 56.2% 59.7% LongChat-13B (16K) 72.1% 58.9% 58.5% Table 5: Model performance when evaluated on the multi-document QA task with 10 total retrieved documents.” [3]"
+          },
+          {
+            "id": "litm-3",
+            "correct": true,
+            "answer": "- “Our synthetic key-value retrieval task shares similar goals with the Little Retrieval Test of Papailiopoulos et al.” [1]\n- “Although some models perform the synthetic key-value retrieval task perfectly, other models struggle to simply retrieve matching tokens that occur in the middle of their input context and continue to exhibit a U-shaped performance curve.” [2]\n- “We study this question with a synthetic key-value retrieval task, which is designed to provide a minimal testbed for the basic ability to retrieve matching tokens from an input context. 3.1 Experimental Setup In our synthetic key-value retrieval task, the inputs are (i) a string-serialized JSON object with k keyvalue pairs, where each of the keys and values are unique, randomly-generated UUIDs and (ii) a key within the aforementioned JSON object.” [3]"
+          },
+          {
+            "id": "litm-4",
+            "correct": true,
+            "answer": "- “For example, GPT-3.5- Turbo’s multi-document QA performance can drop by more than 20%—in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closedbook performance; 56.1%).” [1]\n- “We use the OpenAI API to experiment with GPT-3.5-Turbo and GPT-3.5-Turbo” [2]\n- “For example, the 10- and 20-document settings both fit in the context window of GPT-3.5-Turbo and GPT-3.5-Turbo (16K), and we observe that their performance as a function of position of relative information is nearly superimposed (solid purple and dashed brown series in Figure 5).” [3]"
+          },
+          {
+            "id": "hyde-1",
+            "correct": false,
+            "answer": "- “In comparison, the concept of relevance in HyDE is captured by an NLG model and the language generation process.” [1]\n- “At the very beginning of the life of the search system, serving queries using HyDE offers performance comparable to a fine-tuned model, which no other relevance-free model can offer.” [2]\n- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [3]"
+          },
+          {
+            "id": "hyde-2",
+            "correct": true,
+            "answer": "- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [1]\n- “We sample from InstructGPT using the OpenAI playground default temperature of 0.7 for open-ended generations.” [2]\n- “We also observe HyDE demonstrates strong performance compared to fine-tuned models.” [3]"
+          },
+          {
+            "id": "hyde-3",
+            "correct": false,
+            "answer": "- “Since HyDE and mContrieverFT use similar contrastive encoders, we hypothesize this is because the non-English languages we considered are under-trained in both pre-training and instruction learning stages. 5 Analysis The generative LLM and contrastive encoder make up the backbone of HyDE.” [1]\n- “In comparison, the concept of relevance in HyDE is captured by an NLG model and the language generation process.” [2]\n- “Nevertheless, in Table 3, we still find HyDE able to improve the mContriever model.” [3]"
+          },
+          {
+            "id": "hyde-4",
+            "correct": true,
+            "answer": "- “HyDE is only outperformed by BM25 on one dataset, TREC-Covid but with a tiny 0.2 margin; in comparison, the underlying Contriever underperforms by more than 50%.” [1]\n- “While unsupervised Contriever can underperform the classical BM25 approach, HyDE outperforms BM25 by large margins.” [2]\n- “The ANCE model shows better ndcg@10 numbers than HyDE but lower recall, suggesting it may be biased to a subset of queries and/or relevant documents. 4.3 Low Resource Retrieval In Table 2, we show retrieval results on lowresource tasks from BEIR.” [3]"
+          },
+          {
+            "id": "hyde-5",
+            "correct": false,
+            "answer": "- “Best performing w/o relevance and overall system(s) are marked bold. under-specification of the instruction; more elaborative instructions may help. 4.4 Multilingual Retrieval Multilingual setup poses several additional challenges to HyDE.” [1]\n- “Then we will introduce how HyDE is designed to solve it. 3.1 Preliminaries Dense retrieval models similarity between query and document with inner product similarity.” [2]\n- “This second step ground the generated document to the actual corpus, with the encoder’s dense bottleneck filtering out the incorrect details.” [3]"
+          },
+          {
+            "id": "ragas-1",
+            "correct": false,
+            "answer": "- “Our evaluation on WikiEval has shown that the predictions from RAGAs are closely aligned with human predictions, especially for faithfulness and answer relevance.” [1]\n- “For faithfulness, the RAGAs prediction are in general highly accurate.” [2]\n- “Evaluating RAG architectures is, however, challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, the ability of the LLM to exploit such passages in a faithful way, or the quality of the generation itself.” [3]"
+          },
+          {
+            "id": "ragas-2",
+            "correct": true,
+            "answer": "- “To construct the dataset, we first selected 50 Wikipedia pages covering events that have happened since the start of 2022^5.” [1]\n- “Since we are not aware of any publicly available datasets that could be used for this purpose, we created a new dataset, which we refer to as WikiEval^4.” [2]\n- “To support the development of such a framework, we have introduced WikiEval, a dataset which human judgements of these three different aspects.” [3]"
+          },
+          {
+            "id": "ragas-3",
+            "correct": false,
+            "answer": "- “The answer relevance score, AR, for question q is then computed as: AR = ^1 n n X i=1 sim(q, qi) (1) This metric evaluates how closely the generated answer aligns with the initial question or instruction.” [1]\n- “The question is concatenated with each single document as the input, and the evaluator predicts the relevance score for each questiondocument pair individually.” [2]\n- “Context relevance To measure this aspect, we first added additional sentences to the context by scraping back-links to the corresponding Wikipedia page.” [3]"
+          },
+          {
+            "id": "crag-1",
+            "correct": false,
+            "answer": "- “Essentially, a lightweight retrieval evaluator is to estimate and trigger three knowledge retrieval actions discriminately.” [1]\n- “Based on the aforementioned confidence score for each retrieved document, three types of actions are designed and triggered accordingly where the upper and lower thresholds are set.” [2]\n- “Based on these calculated relevance scores, a final judgment is made as to whether the retrieval is correct or not associated with the action trigger.” [3]"
+          },
+          {
+            "id": "crag-2",
+            "correct": false,
+            "answer": "- “B.2 Implementation Details Retrieval Evaluator: We fine-tuned the retrieval evaluator based on the lightweight T5-large (Raffel et al., 2020) pre-trained model.” [1]\n- “Specifically, T5-large (Raffel et al., 2020) is adopted for initializing the retrieval evaluator and fine-tuned.” [2]\n- “The assessment accuracy on the PopQA dataset of our retrieval evaluator and the commercial LLM ChatGPT on the document retrieval results was shown in Table 4.” [3]"
+          },
+          {
+            "id": "crag-3",
+            "correct": true,
+            "answer": "- “This indicates that all retrieved documents are considered irrelevant, which are unhelpful for generation.” [1]\n- “With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents.” [2]\n- “If so, it means that there are relevant documents in the retrieved results.” [3]"
+          }
+        ]
+      },
+      "calibration": {
+        "correct_answers": 0.75,
+        "faithfulness": 1,
+        "answer_relevance": 0.633,
+        "wrongly_refused": 0.0,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.75,
+        "retrieval_ms_median": 4.5,
+        "total_ms_median": 144.3,
+        "total_ms_max": 488.0,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "dev-1",
+            "correct": true,
+            "answer": "- “For all experiments, we use a single Wikipedia dump for our non-parametric knowledge source.” [1]\n- “\\[26\\], we use the December 2018 dump.” [2]\n- “However, this standard Wikipedia dump has a small amount of temporal mismatch with the NaturalQuestions annotations.” [3]"
+          },
+          {
+            "id": "dev-2",
+            "correct": true,
+            "answer": "- “Evaluators indicated that BART was more factual than RAG in only 7.1% of cases, while RAG was more factual in 42.7% of cases, and both RAG and BART were factual in a further 17% of cases, clearly demonstrating the effectiveness of RAG on the task over a state-of-the-art generation model.” [1]\n- “Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART.” [2]\n- “Later, we also show that RAG generations are more diverse than BART generations (see §4.5).” [3]"
+          },
+          {
+            "id": "dev-3",
+            "correct": true,
+            "answer": "- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [1]\n- “Nevertheless, in Table 3, we still find HyDE able to improve the mContriever model.” [2]\n- “6 Conclusion At the end of the paper, we encourage the readers to take a moment and reflect on the HyDE model.” [3]"
+          },
+          {
+            "id": "dev-4",
+            "correct": false,
+            "answer": "- “With RAGAS, we put forward a suite of metrics which can be used to evaluate these different dimensions without having to rely on ground truth human annotations.” [1]\n- “Readers can refer to Appendix B.1 for more details. 5.2 Baselines We primarily compared CRAG with both approaches without and with retrieval, where the latter consists of standard RAG and advanced RAG.” [2]\n- “Finally, we have also described RAGAs, our implementation of the three considered quality aspects.” [3]"
+          },
+          {
+            "id": "dev-5",
+            "correct": false,
+            "answer": "- “With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents.” [1]\n- “A method named Corrective Retrieval-Augmented Generation (CRAG) is proposed to self-correct the results of retriever and improve the utilization of documents for augmenting generation.” [2]\n- “A lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query.” [3]"
+          },
+          {
+            "id": "dev-6",
+            "correct": true,
+            "answer": "- “Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT to mimic the daily usage of search engine.” [1]\n- “With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents.” [2]\n- “Additionally, removing search query rewriting denoted that questions were not rewritten into queries consisting of keywords during knowledge searching.” [3]"
+          },
+          {
+            "id": "dev-7",
+            "correct": true,
+            "answer": "- “Flan-T5-XXL is trained with a sequences of 512 tokens (encoder and decoder).” [1]\n- “Flan-UL2 is initially trained with sequences of 512 tokens (encoder and decoder), but is then pre-trained for an extra 100K steps with 1024 tokens (encoder and decoder) before instruction fine-tuning on sequences with 2048 tokens in the encoder and 512 tokens in the decoder.” [2]\n- “1st 5th 10th Position of Document with the Answer 50 55 60 65 70 Accuracy 10 Total Retrieved Documents (\\~2K tokens) 1st 5th 10th 15th 20th Position of Document with the Answer 50 55 60 65 70 Accuracy 20 Total Retrieved Documents (\\~4K tokens) 1st 5th 10th 15th 20th 25th 30th Position of Document with the Answer 50 55 60 65 70 Accuracy 30 Total Retrieved Documents (\\~6K tokens) mpt-30b-instruct longchat-13b-16k flan-t5-xxl flan-ul2 Figure 8: When encoder-decoder models (Flan-UL2 and Flan-T5-XXL) evaluated on sequences that are shorter than their encoder’s training-time maximum sequence length (2048 and 512 tokens, respectively), they are relatively robust to changes in the position of relevant information within their input context (left subplot).” [3]"
+          },
+          {
+            "id": "dev-8",
+            "correct": true,
+            "answer": "- “Table 4: Human assessments for the Jeopardy Question Generation Task.” [1]\n- “Jeopardy is an unusual format that consists of trying to guess an entity from a fact about that entity.” [2]\n- “For example, “The World Cup” is the answer to the question “In 1986 Mexico scored as the first country to host this international sports competition twice.” As Jeopardy questions are precise, factual statements, generating Jeopardy questions conditioned on their answer entities constitutes a challenging knowledge-intensive generation task.” [3]"
+          }
+        ]
+      }
+    },
+    {
+      "chunk_tokens": 500,
+      "search": "vector",
+      "chunks": 176,
+      "threshold": 0.33,
+      "retrieval": {
+        "hit_rate@1": 0.25,
+        "hit_rate@3": 0.5,
+        "hit_rate@5": 0.65,
+        "mrr@10": 0.436,
+        "hit_rate@2500_tokens": 0.65,
+        "ranks": {
+          "rag-1": null,
+          "rag-2": 10,
+          "rag-3": 1,
+          "rag-4": 1,
+          "rag-5": 1,
+          "litm-1": 2,
+          "litm-2": 8,
+          "litm-3": 1,
+          "litm-4": 4,
+          "hyde-1": 5,
+          "hyde-2": 3,
+          "hyde-3": 2,
+          "hyde-4": 7,
+          "hyde-5": 7,
+          "ragas-1": 2,
+          "ragas-2": 2,
+          "ragas-3": null,
+          "crag-1": 1,
+          "crag-2": 4,
+          "crag-3": 6
+        }
+      },
+      "extractive": {
+        "correct_answers": 0.55,
+        "faithfulness": 1,
+        "answer_relevance": 0.663,
+        "wrongly_refused": 0.0,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.8,
+        "retrieval_ms_median": 4.2,
+        "total_ms_median": 287.0,
+        "total_ms_max": 523.0,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "rag-1",
+            "correct": false,
+            "answer": "- “To demonstrate, we build an index using the DrQA \\[5\\] Wikipedia dump from December 2016 and compare outputs from RAG using this index to the newer index from our main results (December 2018).” [1]\n- “Since retrieval from static and limited corpora can only return sub-optimal documents in terms of scope and diversity, largescale web searches (Piktus et al., 2021; Komeili et al., 2022) are integrated as a strategic extension of RAG.” [2]\n- “If a retrieved result is as short as one or two sentences, it is regarded as an individual strip, otherwise, retrieval documents are required to be split into smaller units which generally consist of a few sentences according to the total length.” [3]"
+          },
+          {
+            "id": "rag-2",
+            "correct": false,
+            "answer": "- “In the following, we formally introduce both models and then describe the pη and pθ components, as well as the training and decoding procedure. 2.1 Models RAG-Sequence Model The RAG-Sequence model uses the same retrieved document to generate the complete sequence.” [1]\n- “Generator: As CRAG is a plug-and-play method, all generation models that can be utilized in RAG fit our approach as well.” [2]\n- “As shown in Figure 1, our models leverage two components: (i) a retriever pη(z\\|x) with parameters η that returns (top-K truncated) distributions over text passages given a query x and (ii) a generator pθ(yi\\|x, z, y1:i−1) parametrized 1Code to run experiments with RAG has been open-sourced as part of the HuggingFace Transformers Library \\[66\\] and can be found at https://github.com/huggingface/transformers/blob/master/ examples/rag/.” [3]"
+          },
+          {
+            "id": "rag-3",
+            "correct": false,
+            "answer": "- “In one approach, RAG-Sequence, the model uses the same document to predict each target token.” [1]\n- “Concretely, the top K documents are retrieved using the retriever, and then the generator produces a distribution for the next output token for each document, before marginalizing, and repeating the process with the following output token, Formally, we define: pRAG-Token(y\\|x) ≈ N Y i X z∈top-k(p(·\\|x)) pη(z\\|x)pθ(yi\\|x, z, y1:i−1) Finally, we note that RAG can be used for sequence classification tasks by considering the target class as a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent. 2.2 Retriever: DPR The retrieval component pη(z\\|x) is based on DPR \\[26\\].” [2]\n- “In the following, we formally introduce both models and then describe the pη and pθ components, as well as the training and decoding procedure. 2.1 Models RAG-Sequence Model The RAG-Sequence model uses the same retrieved document to generate the complete sequence.” [3]"
+          },
+          {
+            "id": "rag-4",
+            "correct": true,
+            "answer": "- “Finally, we demonstrate that the non-parametric memory can be replaced to update the models’ knowledge as the world changes.^1 2 Methods We explore RAG models, which use the input sequence x to retrieve text documents z and use them as additional context when generating the target sequence y.” [1]\n- “Index hot-swapping An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time.” [2]\n- “RAG achieves an accuracy within 2.7% of this model, despite being supplied with only the claim and retrieving its own evidence.” [3]"
+          },
+          {
+            "id": "rag-5",
+            "correct": true,
+            "answer": "- “We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERTq and the BART generator. 2.5 Decoding At test time, RAG-Sequence and RAG-Token require different ways to approximate arg maxy p(y\\|x).” [1]\n- “At the document level, text (chunk) encoders pre-trained with contrastive objectives learn to encode document-document similarity into inner-product (Izacard et al., 2021; Gao and Callan, 2022).” [2]\n- “Updating the document encoder BERTd during training is costly as it requires the document index to be periodically updated as REALM does during pre-training \\[20\\].” [3]"
+          },
+          {
+            "id": "litm-1",
+            "correct": false,
+            "answer": "- “If language models can robustly use information within long input contexts, then their performance should be minimally affected by the position of the relevant information in the input context.” [1]\n- “We find that changing the position of relevant information in the input context can substantially affect model performance, indicating that current language models do not robustly access and use information in long input contexts.” [2]\n- “Our analysis provides a better understanding of how language models use their input context and introduces new evaluation protocols for future longcontext models; to claim that a language model can robustly use information within long input contexts, it is necessary to show that its performance is minimally affected by the position of the relevant information in the input context (e.g., minimal difference in best- and worst-case performance).” [3]"
+          },
+          {
+            "id": "litm-2",
+            "correct": true,
+            "answer": "- “1st 5th 10th 15th 20th Position of Document with the Answer 50 60 70 80 90 Accuracy 20 Total Retrieved Documents  (\\~4K tokens, 500 question sample) claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k gpt-4-0613 Figure 15: Although GPT-4 has higher absolute performance than other models, its performance still degrades when relevant information occurs in the middle of the input context.” [1]\n- “For example, GPT-3.5- Turbo’s multi-document QA performance can drop by more than 20%—in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closedbook performance; 56.1%).” [2]\n- “G.2 20 Total Retrieved Documents Model Index 0 Index 4 Index 9 Index 14 Index 19 Claude-1.3 59.9% 55.9% 56.8% 57.2% 60.1% Claude-1.3 (100K) 59.8% 55.9% 57.0% 57.4% 60.0% GPT-3.5-Turbo 75.8% 57.2% 53.8% 55.4% 63.2% GPT-3.5-Turbo (16K) 75.7% 57.3% 54.1% 55.4% 63.1% MPT-30B-Instruct 53.7% 51.8% 52.2% 52.7% 56.3% LongChat-13B (16K) 68.6% 57.4% 55.3% 52.5% 55.0% Table 6: Model performance when evaluated on the multi-document QA task with 20 total retrieved documents.” [3]"
+          },
+          {
+            "id": "litm-3",
+            "correct": true,
+            "answer": "- “Our synthetic key-value retrieval task shares similar goals with the Little Retrieval Test of Papailiopoulos et al.” [1]\n- “Although some models perform the synthetic key-value retrieval task perfectly, other models struggle to simply retrieve matching tokens that occur in the middle of their input context and continue to exhibit a U-shaped performance curve.” [2]\n- “We study this question with a synthetic key-value retrieval task, which is designed to provide a minimal testbed for the basic ability to retrieve matching tokens from an input context. 3.1 Experimental Setup In our synthetic key-value retrieval task, the inputs are (i) a string-serialized JSON object with k keyvalue pairs, where each of the keys and values are unique, randomly-generated UUIDs and (ii) a key within the aforementioned JSON object.” [3]"
+          },
+          {
+            "id": "litm-4",
+            "correct": true,
+            "answer": "- “For example, GPT-3.5- Turbo’s multi-document QA performance can drop by more than 20%—in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closedbook performance; 56.1%).” [1]\n- “1st 5th 10th 15th 20th Position of Document with the Answer 50 60 70 80 90 Accuracy 20 Total Retrieved Documents  (\\~4K tokens, 500 question sample) claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k gpt-4-0613 Figure 15: Although GPT-4 has higher absolute performance than other models, its performance still degrades when relevant information occurs in the middle of the input context.” [2]\n- “For example, the 10- and 20-document settings both fit in the context window of GPT-3.5-Turbo and GPT-3.5-Turbo (16K), and we observe that their performance as a function of position of relative information is nearly superimposed (solid purple and dashed brown series in Figure 5).” [3]"
+          },
+          {
+            "id": "hyde-1",
+            "correct": true,
+            "answer": "- “In comparison, the concept of relevance in HyDE is captured by an NLG model and the language generation process.” [1]\n- “First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document.” [2]\n- “At the very beginning of the life of the search system, serving queries using HyDE offers performance comparable to a fine-tuned model, which no other relevance-free model can offer.” [3]"
+          },
+          {
+            "id": "hyde-2",
+            "correct": true,
+            "answer": "- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [1]\n- “We sample from InstructGPT using the OpenAI playground default temperature of 0.7 for open-ended generations.” [2]\n- “These comparisons allow us to easily examine the effect of HyDE.” [3]"
+          },
+          {
+            "id": "hyde-3",
+            "correct": false,
+            "answer": "- “Since HyDE and mContrieverFT use similar contrastive encoders, we hypothesize this is because the non-English languages we considered are under-trained in both pre-training and instruction learning stages. 5 Analysis The generative LLM and contrastive encoder make up the backbone of HyDE.” [1]\n- “We can only tentatively hypothesize that training techniques may have also played some role in the performance difference. 5.2 HyDE with Fine-tuned Encoder To begin with, HyDE with fine-tuned encoder is not the intended usage: HyDE is more powerful and irreplaceable when few relevance labels are present.” [2]\n- “These comparisons allow us to easily examine the effect of HyDE.” [3]"
+          },
+          {
+            "id": "hyde-4",
+            "correct": false,
+            "answer": "- “While unsupervised Contriever can underperform the classical BM25 approach, HyDE outperforms BM25 by large margins.” [1]\n- “We also use a diverse collection of 6 low-resource datasets from the BEIR dataset (Thakur et al., 2021).” [2]\n- “We can only tentatively hypothesize that training techniques may have also played some role in the performance difference. 5.2 HyDE with Fine-tuned Encoder To begin with, HyDE with fine-tuned encoder is not the intended usage: HyDE is more powerful and irreplaceable when few relevance labels are present.” [3]"
+          },
+          {
+            "id": "hyde-5",
+            "correct": false,
+            "answer": "- “If retrieved documents are irrelevant, the retrieval system can even exacerbate the factual error that LMs make.” [1]\n- “These comparisons allow us to easily examine the effect of HyDE.” [2]\n- “HyDE retrievers share the exact same embedding spaces with them.” [3]"
+          },
+          {
+            "id": "ragas-1",
+            "correct": true,
+            "answer": "- “Faithfulness We say that the answer as(q) is faithful to the context c(q) if the claims that are made in the answer can be inferred from the context.” [1]\n- “For faithfulness, the RAGAs prediction are in general highly accurate.” [2]\n- “Our evaluation on WikiEval has shown that the predictions from RAGAs are closely aligned with human predictions, especially for faithfulness and answer relevance.” [3]"
+          },
+          {
+            "id": "ragas-2",
+            "correct": true,
+            "answer": "- “To construct the dataset, we first selected 50 Wikipedia pages covering events that have happened since the start of 2022^5.” [1]\n- “Since we are not aware of any publicly available datasets that could be used for this purpose, we created a new dataset, which we refer to as WikiEval^4.” [2]\n- “External Knowledge: Google Search API was adopted to search for the relevant URLs, top-k is set to 5, and pages from Wikipedia will be added preferentially.” [3]"
+          },
+          {
+            "id": "ragas-3",
+            "correct": false,
+            "answer": "- “We found context relevance to be the hardest quality dimension to evaluate.” [1]\n- “We count how often the answer/context preferred by the model (i.e. with highest estimated faithfulness, answer relevance, or context relevance) coincides with the answer/context preferred by the human annotators.” [2]\n- “Context relevance To measure this aspect, we first added additional sentences to the context by scraping back-links to the corresponding Wikipedia page.” [3]"
+          },
+          {
+            "id": "crag-1",
+            "correct": true,
+            "answer": "- “Based on the aforementioned confidence score for each retrieved document, three types of actions are designed and triggered accordingly where the upper and lower thresholds are set.” [1]\n- “Based on these calculated relevance scores, a final judgment is made as to whether the retrieval is correct or not associated with the action trigger.” [2]\n- “A retrieval evaluator is constructed to evaluate the relevance of the retrieved documents to the input, and estimate a confidence degree based on which different knowledge retrieval actions of {Correct, Incorrect, Ambiguous} can be triggered. every question, there are generally 10 documents retrieved.” [3]"
+          },
+          {
+            "id": "crag-2",
+            "correct": true,
+            "answer": "- “Accuracy Our Retrieval Evaluator (T5-based) 84.3 ChatGPT 58.0 ChatGPT-CoT 62.4 ChatGPT-few-shot 64.7 Table 4: Evaluation of our retrieval evaluator and ChatGPT for the retrieval results on the PopQA dataset. external knowledge selection.” [1]\n- “Specifically, T5-large (Raffel et al., 2020) is adopted for initializing the retrieval evaluator and fine-tuned.” [2]\n- “The assessment accuracy on the PopQA dataset of our retrieval evaluator and the commercial LLM ChatGPT on the document retrieval results was shown in Table 4.” [3]"
+          },
+          {
+            "id": "crag-3",
+            "correct": false,
+            "answer": "- “This indicates that all retrieved documents are considered irrelevant, which are unhelpful for generation.” [1]\n- “Our objective is to correct the retrieved documents if they are irrelevant.” [2]\n- “A method named Corrective Retrieval-Augmented Generation (CRAG) is proposed to self-correct the results of retriever and improve the utilization of documents for augmenting generation.” [3]"
+          }
+        ]
+      },
+      "calibration": {
+        "correct_answers": 0.625,
+        "faithfulness": 1,
+        "answer_relevance": 0.598,
+        "wrongly_refused": 0.0,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.75,
+        "retrieval_ms_median": 4.0,
+        "total_ms_median": 334.4,
+        "total_ms_max": 542.7,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "dev-1",
+            "correct": false,
+            "answer": "- “This serves as a crucial component in RAG, contributing to informative generation by reviewing and evaluating the relevance and reliability of the retrieved documents.” [1]\n- “External Knowledge: Google Search API was adopted to search for the relevant URLs, top-k is set to 5, and pages from Wikipedia will be added preferentially.” [2]\n- “An interactive demo of RAG models can be found at https://huggingface.co/rag/ 2” [3]"
+          },
+          {
+            "id": "dev-2",
+            "correct": true,
+            "answer": "- “Evaluators indicated that BART was more factual than RAG in only 7.1% of cases, while RAG was more factual in 42.7% of cases, and both RAG and BART were factual in a further 17% of cases, clearly demonstrating the effectiveness of RAG on the task over a state-of-the-art generation model.” [1]\n- “Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART.” [2]\n- “Later, we also show that RAG generations are more diverse than BART generations (see §4.5). 4.3 Jeopardy Question Generation Table 2 shows that RAG-Token performs better than RAG-Sequence on Jeopardy question generation, with both models outperforming BART on Q-BLEU-1. 4 shows human evaluation results, over 452 pairs of generations from BART and RAG-Token.” [3]"
+          },
+          {
+            "id": "dev-3",
+            "correct": true,
+            "answer": "- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [1]\n- “This suggests that there may still exist certain factors not captured by the fine-tuned encoder but only by the generative model. 6 Conclusion At the end of the paper, we encourage the readers to take a moment and reflect on the HyDE model.” [2]\n- “Model DL19 DL20 Contriever 44.5 42.1 ContrieverFT 62.1 63.2 HyDE w/ Contriever w/ Flan-T5 (11b) 48.9 52.9 w/ Cohere (52b) 53.8 53.8 w/ GPT (175b) 61.3 57.9 w/ ContrieverFT w/ Flan-T5 (11b) 60.2 62.1 w/ Cohere (52b) 61.4 63.1 w/ GPT (175b) 67.4 63.5 Table 4: NDCG@10 on TREC DL19/20.” [3]"
+          },
+          {
+            "id": "dev-4",
+            "correct": false,
+            "answer": "- “Readers can refer to Appendix B.1 for more details. 5.2 Baselines We primarily compared CRAG with both approaches without and with retrieval, where the latter consists of standard RAG and advanced RAG.” [1]\n- “Finally, we have also described RAGAs, our implementation of the three considered quality aspects.” [2]\n- “For faithfulness, the RAGAs prediction are in general highly accurate.” [3]"
+          },
+          {
+            "id": "dev-5",
+            "correct": false,
+            "answer": "- “The question is concatenated with each single document as the input, and the evaluator predicts the relevance score for each questiondocument pair individually.” [1]\n- “A method named Corrective Retrieval-Augmented Generation (CRAG) is proposed to self-correct the results of retriever and improve the utilization of documents for augmenting generation.” [2]\n- “G Full Multi-Document Question Answering Results This section tabulates model performance when evaluated on the multi-document QA task with varying numbers of documents (Figure 5).” [3]"
+          },
+          {
+            "id": "dev-6",
+            "correct": true,
+            "answer": "- “Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT to mimic the daily usage of search engine.” [1]\n- “In CRAG, a public and accessible commercial web search API is adopted to generate a series of URL links for every query.^2 Moreover, we utilize the URL links to navigate web pages, transcribe their content, and employ the same knowledge refinement method as Section 4.4 to derive the relevant web knowledge, namely external knowledge. 5 Experiments We conducted experiments to extensively demonstrate CRAG’s adaptability to RAG-based approaches and its generalizability across both shortand long-form generation tasks. 5.1 Tasks, Datasets and Metrics CRAG was evaluated on four datasets, including PopQA (Mallen et al., 2023) (short-form generation), Biography (Min et al., 2023) (long-form generation), PubHealth (Zhang et al., 2023a) (trueor-false question), and Arc-Challenge (Bhakthavatsalam et al., 2021) (multiple-choice question). 2In this study, Google Search API is utilized for searching.” [2]\n- “Instead, web searches are resorted to and regarded as complementary knowledge sources for corrections (Section 4.5).” [3]"
+          },
+          {
+            "id": "dev-7",
+            "correct": true,
+            "answer": "- “Flan-T5-XXL is trained with a sequences of 512 tokens (encoder and decoder).” [1]\n- “We experiment with Flan-T5-XXL (Raffel et al., 2020; Chung et al., 2022) and Flan-UL2 (Tay et al., 2023).” [2]\n- “Flan-UL2 is initially trained with sequences of 512 tokens (encoder and decoder), but is then pre-trained for an extra 100K steps with 1024 tokens (encoder and decoder) before instruction fine-tuning on sequences with 2048 tokens in the encoder and 512 tokens in the decoder.” [3]"
+          },
+          {
+            "id": "dev-8",
+            "correct": true,
+            "answer": "- “Jeopardy is an unusual format that consists of trying to guess an entity from a fact about that entity.” [1]\n- “For example, “The World Cup” is the answer to the question “In 1986 Mexico scored as the first country to host this international sports competition twice.” As Jeopardy questions are precise, factual statements, generating Jeopardy questions conditioned on their answer entities constitutes a challenging knowledge-intensive generation task.” [2]\n- “Rather than use questions from standard open-domain QA tasks, which typically consist of short, simple questions, we propose the more demanding task of generating Jeopardy questions.” [3]"
+          }
+        ]
+      }
+    },
+    {
+      "chunk_tokens": 500,
+      "search": "hybrid",
+      "chunks": 176,
+      "threshold": 0.33,
+      "retrieval": {
+        "hit_rate@1": 0.3,
+        "hit_rate@3": 0.8,
+        "hit_rate@5": 1.0,
+        "mrr@10": 0.573,
+        "hit_rate@2500_tokens": 1.0,
+        "ranks": {
+          "rag-1": 4,
+          "rag-2": 2,
+          "rag-3": 1,
+          "rag-4": 3,
+          "rag-5": 1,
+          "litm-1": 1,
+          "litm-2": 4,
+          "litm-3": 1,
+          "litm-4": 2,
+          "hyde-1": 2,
+          "hyde-2": 2,
+          "hyde-3": 2,
+          "hyde-4": 3,
+          "hyde-5": 3,
+          "ragas-1": 2,
+          "ragas-2": 1,
+          "ragas-3": 5,
+          "crag-1": 1,
+          "crag-2": 2,
+          "crag-3": 4
+        }
+      },
+      "extractive": {
+        "correct_answers": 0.65,
+        "faithfulness": 1,
+        "answer_relevance": 0.668,
+        "wrongly_refused": 0.0,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.6,
+        "retrieval_ms_median": 4.7,
+        "total_ms_median": 279.3,
+        "total_ms_max": 579.3,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "rag-1",
+            "correct": true,
+            "answer": "- “To demonstrate, we build an index using the DrQA \\[5\\] Wikipedia dump from December 2016 and compare outputs from RAG using this index to the newer index from our main results (December 2018).” [1]\n- “Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.” [2]\n- “If a retrieved result is as short as one or two sentences, it is regarded as an individual strip, otherwise, retrieval documents are required to be split into smaller units which generally consist of a few sentences according to the total length.” [3]"
+          },
+          {
+            "id": "rag-2",
+            "correct": true,
+            "answer": "- “In the following, we formally introduce both models and then describe the pη and pθ components, as well as the training and decoding procedure. 2.1 Models RAG-Sequence Model The RAG-Sequence model uses the same retrieved document to generate the complete sequence.” [1]\n- “In these cases, once retrieval had collapsed, the generator would learn to ignore the documents, and the RAG model would perform equivalently to BART.” [2]\n- “We use BART-large \\[32\\], a pre-trained seq2seq transformer \\[58\\] with 400M parameters.” [3]"
+          },
+          {
+            "id": "rag-3",
+            "correct": false,
+            "answer": "- “In one approach, RAG-Sequence, the model uses the same document to predict each target token.” [1]\n- “Concretely, the top K documents are retrieved using the retriever, and then the generator produces a distribution for the next output token for each document, before marginalizing, and repeating the process with the following output token, Formally, we define: pRAG-Token(y\\|x) ≈ N Y i X z∈top-k(p(·\\|x)) pη(z\\|x)pθ(yi\\|x, z, y1:i−1) Finally, we note that RAG can be used for sequence classification tasks by considering the target class as a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent. 2.2 Retriever: DPR The retrieval component pη(z\\|x) is based on DPR \\[26\\].” [2]\n- “In the following, we formally introduce both models and then describe the pη and pθ components, as well as the training and decoding procedure. 2.1 Models RAG-Sequence Model The RAG-Sequence model uses the same retrieved document to generate the complete sequence.” [3]"
+          },
+          {
+            "id": "rag-4",
+            "correct": true,
+            "answer": "- “This shows we can update RAG’s world knowledge by simply replacing its non-parametric memory.” [1]\n- “Finally, we demonstrate that the non-parametric memory can be replaced to update the models’ knowledge as the world changes.^1 2 Methods We explore RAG models, which use the input sequence x to retrieve text documents z and use them as additional context when generating the target sequence y.” [2]\n- “Index hot-swapping An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time.” [3]"
+          },
+          {
+            "id": "rag-5",
+            "correct": false,
+            "answer": "- “We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERTq and the BART generator. 2.5 Decoding At test time, RAG-Sequence and RAG-Token require different ways to approximate arg maxy p(y\\|x).” [1]\n- “The reason for these results is that Self-RAG needs to be instruction-tuned using human or LLM annotated data to learn to output special critic tokens as needed, while this ability is not learned in common LLMs.” [2]\n- “Figure 3 (right) shows that retrieving more documents leads to higher Rouge-L for RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. 10 20 30 40 50 K Retrieved Docs 39 40 41 42 43 44 NQ Exact Match RAG-Tok RAG-Seq 10 20 30 40 50 K Retrieved Docs 40 50 60 70 80 NQ Answer Recall @ K RAG-Tok RAG-Seq Fixed DPR BM25 10 20 30 40 50 K Retrieved Docs 48 50 52 54 56 Bleu-1 / Rouge-L score RAG-Tok R-L RAG-Tok B-1 RAG-Seq R-L RAG-Seq B-1 Figure 3: Left: NQ performance as more documents are retrieved.” [3]"
+          },
+          {
+            "id": "litm-1",
+            "correct": false,
+            "answer": "- “If language models can robustly use information within long input contexts, then their performance should be minimally affected by the position of the relevant information in the input context.” [1]\n- “In particular, our experiments make controlled changes to the input context size and the position of the relevant information within the input context and study their effects on language model performance.” [2]\n- “We find that changing the position of relevant information in the input context can substantially affect model performance, indicating that current language models do not robustly access and use information in long input contexts.” [3]"
+          },
+          {
+            "id": "litm-2",
+            "correct": true,
+            "answer": "- “5 10 20 30 40 50 Number of Retrieved Docs 50 60 70 80 90 Metric claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k contriever recall Figure 11: Retriever recall and model performance as a function of the number of retrieved documents.” [1]\n- “1st 5th 10th 15th 20th Position of Document with the Answer 50 60 70 80 90 Accuracy 20 Total Retrieved Documents  (\\~4K tokens, 500 question sample) claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k gpt-4-0613 Figure 15: Although GPT-4 has higher absolute performance than other models, its performance still degrades when relevant information occurs in the middle of the input context.” [2]\n- “Using more than 20 retrieved documents only marginally improves reader performance (∼1.5% for GPT-3.5- Turbo and ∼1% for Claude-1.3), while significantly increasing the input context length (and thus latency and cost).” [3]"
+          },
+          {
+            "id": "litm-3",
+            "correct": true,
+            "answer": "- “Our synthetic key-value retrieval task shares similar goals with the Little Retrieval Test of Papailiopoulos et al.” [1]\n- “Although some models perform the synthetic key-value retrieval task perfectly, other models struggle to simply retrieve matching tokens that occur in the middle of their input context and continue to exhibit a U-shaped performance curve.” [2]\n- “We study this question with a synthetic key-value retrieval task, which is designed to provide a minimal testbed for the basic ability to retrieve matching tokens from an input context. 3.1 Experimental Setup In our synthetic key-value retrieval task, the inputs are (i) a string-serialized JSON object with k keyvalue pairs, where each of the keys and values are unique, randomly-generated UUIDs and (ii) a key within the aforementioned JSON object.” [3]"
+          },
+          {
+            "id": "litm-4",
+            "correct": true,
+            "answer": "- “For example, GPT-3.5- Turbo’s multi-document QA performance can drop by more than 20%—in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closedbook performance; 56.1%).” [1]\n- “1st 5th 10th 15th 20th Position of Document with the Answer 50 60 70 80 90 Accuracy 20 Total Retrieved Documents  (\\~4K tokens, 500 question sample) claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k gpt-4-0613 Figure 15: Although GPT-4 has higher absolute performance than other models, its performance still degrades when relevant information occurs in the middle of the input context.” [2]\n- “(16K).^5 GPT-3.5-Turbo has a maximum context length of 4K tokens, and GPT-3.5-Turbo (16K) is a version with an extended maximum context length of 16K tokens.” [3]"
+          },
+          {
+            "id": "hyde-1",
+            "correct": true,
+            "answer": "- “First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document.” [1]\n- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [2]\n- “This suggests that there may still exist certain factors not captured by the fine-tuned encoder but only by the generative model. 6 Conclusion At the end of the paper, we encourage the readers to take a moment and reflect on the HyDE model.” [3]"
+          },
+          {
+            "id": "hyde-2",
+            "correct": true,
+            "answer": "- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [1]\n- “We sample from InstructGPT using the OpenAI playground default temperature of 0.7 for open-ended generations.” [2]\n- “These comparisons allow us to easily examine the effect of HyDE.” [3]"
+          },
+          {
+            "id": "hyde-3",
+            "correct": false,
+            "answer": "- “Since HyDE and mContrieverFT use similar contrastive encoders, we hypothesize this is because the non-English languages we considered are under-trained in both pre-training and instruction learning stages. 5 Analysis The generative LLM and contrastive encoder make up the backbone of HyDE.” [1]\n- “In comparison, the concept of relevance in HyDE is captured by an NLG model and the language generation process.” [2]\n- “These comparisons allow us to easily examine the effect of HyDE.” [3]"
+          },
+          {
+            "id": "hyde-4",
+            "correct": true,
+            "answer": "- “HyDE is only outperformed by BM25 on one dataset, TREC-Covid but with a tiny 0.2 margin; in comparison, the underlying Contriever underperforms by more than 50%.” [1]\n- “While unsupervised Contriever can underperform the classical BM25 approach, HyDE outperforms BM25 by large margins.” [2]\n- “The ANCE model shows better ndcg@10 numbers than HyDE but lower recall, suggesting it may be biased to a subset of queries and/or relevant documents. 4.3 Low Resource Retrieval In Table 2, we show retrieval results on lowresource tasks from BEIR.” [3]"
+          },
+          {
+            "id": "hyde-5",
+            "correct": false,
+            "answer": "- “We expect the generative process to capture \"relevance\" by giving an example; the generated document is not real, can contain factual errors but is like a relevant document.” [1]\n- “Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed.” [2]\n- “Nevertheless, LLMs inevitably manifest hallucinations (Ji et al., 2023) due to their struggle with factual errors (Mallen et al., 2023; Min et al., 2023) and inability to secure the accuracy of generated texts solely by \\* Equal contribution.” [3]"
+          },
+          {
+            "id": "ragas-1",
+            "correct": true,
+            "answer": "- “Faithfulness We say that the answer as(q) is faithful to the context c(q) if the claims that are made in the answer can be inferred from the context.” [1]\n- “For faithfulness, the RAGAs prediction are in general highly accurate.” [2]\n- “Our evaluation on WikiEval has shown that the predictions from RAGAs are closely aligned with human predictions, especially for faithfulness and answer relevance.” [3]"
+          },
+          {
+            "id": "ragas-2",
+            "correct": true,
+            "answer": "- “To construct the dataset, we first selected 50 Wikipedia pages covering events that have happened since the start of 2022^5.” [1]\n- “Since we are not aware of any publicly available datasets that could be used for this purpose, we created a new dataset, which we refer to as WikiEval^4.” [2]\n- “External Knowledge: Google Search API was adopted to search for the relevant URLs, top-k is set to 5, and pages from Wikipedia will be added preferentially.” [3]"
+          },
+          {
+            "id": "ragas-3",
+            "correct": true,
+            "answer": "- “The context relevance score is then computed as: CR = number of extracted sentences total number of sentences in c(q) (2) 4 The WikiEval Dataset To evaluate the proposed framework, we ideally need examples of question-context-answer triples which are annotated with human judgments.” [1]\n- “The answer relevance score, AR, for question q is then computed as: AR = ^1 n n X i=1 sim(q, qi) (1) This metric evaluates how closely the generated answer aligns with the initial question or instruction.” [2]\n- “We count how often the answer/context preferred by the model (i.e. with highest estimated faithfulness, answer relevance, or context relevance) coincides with the answer/context preferred by the human annotators.” [3]"
+          },
+          {
+            "id": "crag-1",
+            "correct": false,
+            "answer": "- “Essentially, a lightweight retrieval evaluator is to estimate and trigger three knowledge retrieval actions discriminately.” [1]\n- “Based on the aforementioned confidence score for each retrieved document, three types of actions are designed and triggered accordingly where the upper and lower thresholds are set.” [2]\n- “Based on these calculated relevance scores, a final judgment is made as to whether the retrieval is correct or not associated with the action trigger.” [3]"
+          },
+          {
+            "id": "crag-2",
+            "correct": true,
+            "answer": "- “Accuracy Our Retrieval Evaluator (T5-based) 84.3 ChatGPT 58.0 ChatGPT-CoT 62.4 ChatGPT-few-shot 64.7 Table 4: Evaluation of our retrieval evaluator and ChatGPT for the retrieval results on the PopQA dataset. external knowledge selection.” [1]\n- “Specifically, T5-large (Raffel et al., 2020) is adopted for initializing the retrieval evaluator and fine-tuned.” [2]\n- “The assessment accuracy on the PopQA dataset of our retrieval evaluator and the commercial LLM ChatGPT on the document retrieval results was shown in Table 4.” [3]"
+          },
+          {
+            "id": "crag-3",
+            "correct": false,
+            "answer": "- “This indicates that all retrieved documents are considered irrelevant, which are unhelpful for generation.” [1]\n- “Our objective is to correct the retrieved documents if they are irrelevant.” [2]\n- “Incorrect Besides, a retrieval is assumed Incorrect when the confidence scores of all retrieved documents are below the lower threshold.” [3]"
+          }
+        ]
+      },
+      "calibration": {
+        "correct_answers": 0.75,
+        "faithfulness": 1,
+        "answer_relevance": 0.619,
+        "wrongly_refused": 0.0,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.75,
+        "retrieval_ms_median": 4.3,
+        "total_ms_median": 352.3,
+        "total_ms_max": 480.5,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "dev-1",
+            "correct": true,
+            "answer": "- “For all experiments, we use a single Wikipedia dump for our non-parametric knowledge source.” [1]\n- “To demonstrate, we build an index using the DrQA \\[5\\] Wikipedia dump from December 2016 and compare outputs from RAG using this index to the newer index from our main results (December 2018).” [2]\n- “\\[26\\], we use the December 2018 dump.” [3]"
+          },
+          {
+            "id": "dev-2",
+            "correct": true,
+            "answer": "- “Evaluators indicated that BART was more factual than RAG in only 7.1% of cases, while RAG was more factual in 42.7% of cases, and both RAG and BART were factual in a further 17% of cases, clearly demonstrating the effectiveness of RAG on the task over a state-of-the-art generation model.” [1]\n- “Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART.” [2]\n- “We find that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases. 4.5 Additional Results Generation Diversity Section 4.3 shows that RAG models are more factual and specific than BART for Jeopardy question generation.” [3]"
+          },
+          {
+            "id": "dev-3",
+            "correct": true,
+            "answer": "- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [1]\n- “HyDE serves all types of queries without changing the underlying GPT-3 and Contriever/mContriever models. to human intent to follow instructions.” [2]\n- “Model DL19 DL20 Contriever 44.5 42.1 ContrieverFT 62.1 63.2 HyDE w/ Contriever w/ Flan-T5 (11b) 48.9 52.9 w/ Cohere (52b) 53.8 53.8 w/ GPT (175b) 61.3 57.9 w/ ContrieverFT w/ Flan-T5 (11b) 60.2 62.1 w/ Cohere (52b) 61.4 63.1 w/ GPT (175b) 67.4 63.5 Table 4: NDCG@10 on TREC DL19/20.” [3]"
+          },
+          {
+            "id": "dev-4",
+            "correct": false,
+            "answer": "- “To put the results in context, we compare our proposed metrics (shown as RAGAs in Table 1) with two baseline methods.” [1]\n- “Finally, we have also described RAGAs, our implementation of the three considered quality aspects.” [2]\n- “Readers can refer to Appendix B.1 for more details. 5.2 Baselines We primarily compared CRAG with both approaches without and with retrieval, where the latter consists of standard RAG and advanced RAG.” [3]"
+          },
+          {
+            "id": "dev-5",
+            "correct": true,
+            "answer": "- “With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents.” [1]\n- “The question is concatenated with each single document as the input, and the evaluator predicts the relevance score for each questiondocument pair individually.” [2]\n- “A retrieval evaluator is constructed to evaluate the relevance of the retrieved documents to the input, and estimate a confidence degree based on which different knowledge retrieval actions of {Correct, Incorrect, Ambiguous} can be triggered. every question, there are generally 10 documents retrieved.” [3]"
+          },
+          {
+            "id": "dev-6",
+            "correct": true,
+            "answer": "- “Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT to mimic the daily usage of search engine.” [1]\n- “In CRAG, a public and accessible commercial web search API is adopted to generate a series of URL links for every query.^2 Moreover, we utilize the URL links to navigate web pages, transcribe their content, and employ the same knowledge refinement method as Section 4.4 to derive the relevant web knowledge, namely external knowledge. 5 Experiments We conducted experiments to extensively demonstrate CRAG’s adaptability to RAG-based approaches and its generalizability across both shortand long-form generation tasks. 5.1 Tasks, Datasets and Metrics CRAG was evaluated on four datasets, including PopQA (Mallen et al., 2023) (short-form generation), Biography (Min et al., 2023) (long-form generation), PubHealth (Zhang et al., 2023a) (trueor-false question), and Arc-Challenge (Bhakthavatsalam et al., 2021) (multiple-choice question). 2In this study, Google Search API is utilized for searching.” [2]\n- “The searched web pages are generally in the form of HTML files, where content is split with special tokens like \\<p\\> and \\</p\\>.” [3]"
+          },
+          {
+            "id": "dev-7",
+            "correct": true,
+            "answer": "- “Flan-T5-XXL is trained with a sequences of 512 tokens (encoder and decoder).” [1]\n- “We experiment with Flan-T5-XXL (Raffel et al., 2020; Chung et al., 2022) and Flan-UL2 (Tay et al., 2023).” [2]\n- “Flan-UL2 is initially trained with sequences of 512 tokens (encoder and decoder), but is then pre-trained for an extra 100K steps with 1024 tokens (encoder and decoder) before instruction fine-tuning on sequences with 2048 tokens in the encoder and 512 tokens in the decoder.” [3]"
+          },
+          {
+            "id": "dev-8",
+            "correct": false,
+            "answer": "- “Table 4: Human assessments for the Jeopardy Question Generation Task.” [1]\n- “(y) Question Answering: Answer Generation Retriever pη (Non-Parametric) z4 z3 z2 z1 d(z) Jeopardy Question Generation: Answer Query Figure 1: Overview of our approach.” [2]\n- “For example, “The World Cup” is the answer to the question “In 1986 Mexico scored as the first country to host this international sports competition twice.” As Jeopardy questions are precise, factual statements, generating Jeopardy questions conditioned on their answer entities constitutes a challenging knowledge-intensive generation task.” [3]"
+          }
+        ]
+      }
+    },
+    {
+      "chunk_tokens": 800,
+      "search": "vector",
+      "chunks": 124,
+      "threshold": 0.35,
+      "retrieval": {
+        "hit_rate@1": 0.3,
+        "hit_rate@3": 0.7,
+        "hit_rate@5": 0.8,
+        "mrr@10": 0.505,
+        "hit_rate@2500_tokens": 0.7,
+        "ranks": {
+          "rag-1": 3,
+          "rag-2": null,
+          "rag-3": 5,
+          "rag-4": 6,
+          "rag-5": 3,
+          "litm-1": 1,
+          "litm-2": null,
+          "litm-3": 2,
+          "litm-4": 3,
+          "hyde-1": 1,
+          "hyde-2": 2,
+          "hyde-3": 1,
+          "hyde-4": 1,
+          "hyde-5": 1,
+          "ragas-1": 4,
+          "ragas-2": 2,
+          "ragas-3": 3,
+          "crag-1": 1,
+          "crag-2": 2,
+          "crag-3": 7
+        }
+      },
+      "extractive": {
+        "correct_answers": 0.6,
+        "faithfulness": 1,
+        "answer_relevance": 0.647,
+        "wrongly_refused": 0.05,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.6,
+        "retrieval_ms_median": 4.4,
+        "total_ms_median": 440.4,
+        "total_ms_max": 868.6,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "rag-1",
+            "correct": true,
+            "answer": "- “Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.” [1]\n- “If a retrieved result is as short as one or two sentences, it is regarded as an individual strip, otherwise, retrieval documents are required to be split into smaller units which generally consist of a few sentences according to the total length.” [2]\n- “We use passages (chunks of at most 100 tokens) from Wikipedia as documents within our input contexts.” [3]"
+          },
+          {
+            "id": "rag-2",
+            "correct": false,
+            "answer": "- “Our RAG models achieve state-of-the-art results on open Natural Questions \\[29\\], WebQuestions \\[3\\] and CuratedTrec \\[2\\] and strongly outperform recent approaches that use specialised pre-training objectives on TriviaQA \\[24\\].” [1]\n- “In these cases, once retrieval had collapsed, the generator would learn to ignore the documents, and the RAG model would perform equivalently to BART.” [2]\n- “Scripts to run experiments with RAG can be found at https://github.com/huggingface/transformers/ blob/master/examples/rag/README.md and an interactive demo of a RAG model can be found at https://huggingface.co/rag/ 2https://github.com/pytorch/fairseq 3https://github.com/huggingface/transformers 17” [3]"
+          },
+          {
+            "id": "rag-3",
+            "correct": false,
+            "answer": "- “In one approach, RAG-Sequence, the model uses the same document to predict each target token.” [1]\n- “Concretely, the top K documents are retrieved using the retriever, and then the generator produces a distribution for the next output token for each document, before marginalizing, and repeating the process with the following output token, Formally, we define: pRAG-Token(y\\|x) ≈ N Y i X z∈top-k(p(·\\|x)) pη(z\\|x)pθ(yi\\|x, z, y1:i−1) Finally, we note that RAG can be used for sequence classification tasks by considering the target class as a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent. 2.2 Retriever: DPR The retrieval component pη(z\\|x) is based on DPR \\[26\\].” [2]\n- “Table 5 shows that RAG-Sequence’s generations are more diverse than RAG-Token’s, and both are significantly more diverse than BART without needing any diversity-promoting decoding.” [3]"
+          },
+          {
+            "id": "rag-4",
+            "correct": false,
+            "answer": "- “Index hot-swapping An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time.” [1]\n- “Prior research has introduced retrieval techniques to incorporate relevant knowledge and augment generation, as exemplified by retrievalaugmented generation (RAG) (Lewis et al., 2020).” [2]\n- “Parametric-only models like T5 or BART need further training to update their behavior as the world changes.” [3]"
+          },
+          {
+            "id": "rag-5",
+            "correct": true,
+            "answer": "- “We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERTq and the BART generator. 2.5 Decoding At test time, RAG-Sequence and RAG-Token require different ways to approximate arg maxy p(y\\|x).” [1]\n- “G Parameters Our RAG models contain the trainable parameters for the BERT-base query and document encoder of DPR, with 110M parameters each (although we do not train the document encoder ourselves) and 406M trainable parameters from BART-large, 406M parameters, making a total of 626M trainable 18” [2]\n- “Updating the document encoder BERTd during training is costly as it requires the document index to be periodically updated as REALM does during pre-training \\[20\\].” [3]"
+          },
+          {
+            "id": "litm-1",
+            "correct": true,
+            "answer": "- “If language models can robustly use information within long input contexts, then their performance should be minimally affected by the position of the relevant information in the input context.” [1]\n- “Model performance is highest when relevant information occurs at the beginning or end of its input context.” [2]\n- “We find that changing the position of relevant information in the input context can substantially affect model performance, indicating that current language models do not robustly access and use information in long input contexts.” [3]"
+          },
+          {
+            "id": "litm-2",
+            "correct": true,
+            "answer": "- “For example, GPT-3.5- Turbo’s multi-document QA performance can drop by more than 20%—in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closedbook performance; 56.1%).” [1]\n- “For example, the 10- and 20-document settings both fit in the context window of GPT-3.5-Turbo and GPT-3.5-Turbo (16K), and we observe that their performance as a function of position of relative information is nearly superimposed (solid purple and dashed brown series in Figure 5).” [2]\n- “G.2 20 Total Retrieved Documents Model Index 0 Index 4 Index 9 Index 14 Index 19 Claude-1.3 59.9% 55.9% 56.8% 57.2% 60.1% Claude-1.3 (100K) 59.8% 55.9% 57.0% 57.4% 60.0% GPT-3.5-Turbo 75.8% 57.2% 53.8% 55.4% 63.2% GPT-3.5-Turbo (16K) 75.7% 57.3% 54.1% 55.4% 63.1% MPT-30B-Instruct 53.7% 51.8% 52.2% 52.7% 56.3% LongChat-13B (16K) 68.6% 57.4% 55.3% 52.5% 55.0% Table 6: Model performance when evaluated on the multi-document QA task with 20 total retrieved documents.” [3]"
+          },
+          {
+            "id": "litm-3",
+            "correct": true,
+            "answer": "- “Our synthetic key-value retrieval task shares similar goals with the Little Retrieval Test of Papailiopoulos et al.” [1]\n- “We study this question with a synthetic key-value retrieval task, which is designed to provide a minimal testbed for the basic ability to retrieve matching tokens from an input context. 3.1 Experimental Setup In our synthetic key-value retrieval task, the inputs are (i) a string-serialized JSON object with k keyvalue pairs, where each of the keys and values are unique, randomly-generated UUIDs and (ii) a key within the aforementioned JSON object.” [2]\n- “Figure 7 presents key-value retrieval performance.” [3]"
+          },
+          {
+            "id": "litm-4",
+            "correct": true,
+            "answer": "- “For example, GPT-3.5- Turbo’s multi-document QA performance can drop by more than 20%—in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closedbook performance; 56.1%).” [1]\n- “(16K).^5 GPT-3.5-Turbo has a maximum context length of 4K tokens, and GPT-3.5-Turbo (16K) is a version with an extended maximum context length of 16K tokens.” [2]\n- “G.1 10 Total Retrieved Documents Model Index 0 Index 4 Index 9 Claude-1.3 62.9% 58.3% 59.7% Claude-1.3 (100K) 63.1% 58.3% 59.7% GPT-3.5-Turbo 76.8% 61.2% 62.4% GPT-3.5-Turbo (16K) 76.9% 61.0% 62.5% MPT-30B-Instruct 60.2% 56.2% 59.7% LongChat-13B (16K) 72.1% 58.9% 58.5% Table 5: Model performance when evaluated on the multi-document QA task with 10 total retrieved documents.” [3]"
+          },
+          {
+            "id": "hyde-1",
+            "correct": true,
+            "answer": "- “In comparison, the concept of relevance in HyDE is captured by an NLG model and the language generation process.” [1]\n- “First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document.” [2]\n- “At the very beginning of the life of the search system, serving queries using HyDE offers performance comparable to a fine-tuned model, which no other relevance-free model can offer.” [3]"
+          },
+          {
+            "id": "hyde-2",
+            "correct": false,
+            "answer": "I don't know. The uploaded documents don't contain enough evidence to answer this."
+          },
+          {
+            "id": "hyde-3",
+            "correct": false,
+            "answer": "- “Since HyDE and mContrieverFT use similar contrastive encoders, we hypothesize this is because the non-English languages we considered are under-trained in both pre-training and instruction learning stages. 5 Analysis The generative LLM and contrastive encoder make up the backbone of HyDE.” [1]\n- “We can only tentatively hypothesize that training techniques may have also played some role in the performance difference. 5.2 HyDE with Fine-tuned Encoder To begin with, HyDE with fine-tuned encoder is not the intended usage: HyDE is more powerful and irreplaceable when few relevance labels are present.” [2]\n- “These comparisons allow us to easily examine the effect of HyDE.” [3]"
+          },
+          {
+            "id": "hyde-4",
+            "correct": true,
+            "answer": "- “HyDE is only outperformed by BM25 on one dataset, TREC-Covid but with a tiny 0.2 margin; in comparison, the underlying Contriever underperforms by more than 50%.” [1]\n- “While unsupervised Contriever can underperform the classical BM25 approach, HyDE outperforms BM25 by large margins.” [2]\n- “The ANCE model shows better ndcg@10 numbers than HyDE but lower recall, suggesting it may be biased to a subset of queries and/or relevant documents. 4.3 Low Resource Retrieval In Table 2, we show retrieval results on lowresource tasks from BEIR.” [3]"
+          },
+          {
+            "id": "hyde-5",
+            "correct": false,
+            "answer": "- “We expect the generative process to capture \"relevance\" by giving an example; the generated document is not real, can contain factual errors but is like a relevant document.” [1]\n- “If retrieved documents are irrelevant, the retrieval system can even exacerbate the factual error that LMs make.” [2]\n- “The generated document is not real, can and is likely to be ungrounded factually (Brown et al., 2020; Thoppilan et al., 2022).” [3]"
+          },
+          {
+            "id": "ragas-1",
+            "correct": true,
+            "answer": "- “For faithfulness, the RAGAs prediction are in general highly accurate.” [1]\n- “Faithfulness We say that the answer as(q) is faithful to the context c(q) if the claims that are made in the answer can be inferred from the context.” [2]\n- “Our evaluation on WikiEval has shown that the predictions from RAGAs are closely aligned with human predictions, especially for faithfulness and answer relevance.” [3]"
+          },
+          {
+            "id": "ragas-2",
+            "correct": true,
+            "answer": "- “To construct the dataset, we first selected 50 Wikipedia pages covering events that have happened since the start of 2022^5.” [1]\n- “Since we are not aware of any publicly available datasets that could be used for this purpose, we created a new dataset, which we refer to as WikiEval^4.” [2]\n- “External Knowledge: Google Search API was adopted to search for the relevant URLs, top-k is set to 5, and pages from Wikipedia will be added preferentially.” [3]"
+          },
+          {
+            "id": "ragas-3",
+            "correct": true,
+            "answer": "- “The context relevance score is then computed as: CR = number of extracted sentences total number of sentences in c(q) (2) 4 The WikiEval Dataset To evaluate the proposed framework, we ideally need examples of question-context-answer triples which are annotated with human judgments.” [1]\n- “The relevance score is quantified into a total of three confidence degrees and then triggered the corresponding actions: {Correct, Incorrect, Ambiguous} (Section 4.3).” [2]\n- “RAGAs 0.95 0.78 0.70 GPT Score 0.72 0.52 0.63 GPT Ranking 0.54 0.40 0.52 Table 1: Agreement with human annotators in pairwise comparisons of faithfulness, answer relevance and context relevance, using the WikEval dataset (accuracy). answering the question.” [3]"
+          },
+          {
+            "id": "crag-1",
+            "correct": false,
+            "answer": "- “Essentially, a lightweight retrieval evaluator is to estimate and trigger three knowledge retrieval actions discriminately.” [1]\n- “The two confidence thresholds for triggering one of the three actions were set empirically.” [2]\n- “Based on these calculated relevance scores, a final judgment is made as to whether the retrieval is correct or not associated with the action trigger.” [3]"
+          },
+          {
+            "id": "crag-2",
+            "correct": true,
+            "answer": "- “Accuracy Our Retrieval Evaluator (T5-based) 84.3 ChatGPT 58.0 ChatGPT-CoT 62.4 ChatGPT-few-shot 64.7 Table 4: Evaluation of our retrieval evaluator and ChatGPT for the retrieval results on the PopQA dataset. external knowledge selection.” [1]\n- “Specifically, T5-large (Raffel et al., 2020) is adopted for initializing the retrieval evaluator and fine-tuned.” [2]\n- “The assessment accuracy on the PopQA dataset of our retrieval evaluator and the commercial LLM ChatGPT on the document retrieval results was shown in Table 4.” [3]"
+          },
+          {
+            "id": "crag-3",
+            "correct": false,
+            "answer": "- “This indicates that all retrieved documents are considered irrelevant, which are unhelpful for generation.” [1]\n- “If retrieved documents are irrelevant, the retrieval system can even exacerbate the factual error that LMs make.” [2]\n- “A method named Corrective Retrieval-Augmented Generation (CRAG) is proposed to self-correct the results of retriever and improve the utilization of documents for augmenting generation.” [3]"
+          }
+        ]
+      },
+      "calibration": {
+        "correct_answers": 0.875,
+        "faithfulness": 1,
+        "answer_relevance": 0.627,
+        "wrongly_refused": 0.0,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.75,
+        "retrieval_ms_median": 4.2,
+        "total_ms_median": 406.0,
+        "total_ms_max": 579.4,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "dev-1",
+            "correct": true,
+            "answer": "- “For all experiments, we use a single Wikipedia dump for our non-parametric knowledge source.” [1]\n- “\\[26\\], we use the December 2018 dump.” [2]\n- “For RAG-Sequence models, we report test results using 50 retrieved documents, and we use the Thorough Decoding approach since answers are generally short.” [3]"
+          },
+          {
+            "id": "dev-2",
+            "correct": true,
+            "answer": "- “Evaluators indicated that BART was more factual than RAG in only 7.1% of cases, while RAG was more factual in 42.7% of cases, and both RAG and BART were factual in a further 17% of cases, clearly demonstrating the effectiveness of RAG on the task over a state-of-the-art generation model.” [1]\n- “Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART.” [2]\n- “Table 5 shows that RAG-Sequence’s generations are more diverse than RAG-Token’s, and both are significantly more diverse than BART without needing any diversity-promoting decoding.” [3]"
+          },
+          {
+            "id": "dev-3",
+            "correct": true,
+            "answer": "- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [1]\n- “HyDE serves all types of queries without changing the underlying GPT-3 and Contriever/mContriever models. to human intent to follow instructions.” [2]\n- “Nevertheless, in Table 3, we still find HyDE able to improve the mContriever model.” [3]"
+          },
+          {
+            "id": "dev-4",
+            "correct": false,
+            "answer": "- “To put the results in context, we compare our proposed metrics (shown as RAGAs in Table 1) with two baseline methods.” [1]\n- “Finally, we have also described RAGAs, our implementation of the three considered quality aspects.” [2]\n- “Readers can refer to Appendix B.1 for more details. 5.2 Baselines We primarily compared CRAG with both approaches without and with retrieval, where the latter consists of standard RAG and advanced RAG.” [3]"
+          },
+          {
+            "id": "dev-5",
+            "correct": true,
+            "answer": "- “G Full Multi-Document Question Answering Results This section tabulates model performance when evaluated on the multi-document QA task with varying numbers of documents (Figure 5).” [1]\n- “A retrieval evaluator is constructed to evaluate the relevance of the retrieved documents to the input, and estimate a confidence degree based on which different knowledge retrieval actions of {Correct, Incorrect, Ambiguous} can be triggered. every question, there are generally 10 documents retrieved.” [2]\n- “The question is concatenated with each single document as the input, and the evaluator predicts the relevance score for each questiondocument pair individually.” [3]"
+          },
+          {
+            "id": "dev-6",
+            "correct": true,
+            "answer": "- “With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents.” [1]\n- “Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT to mimic the daily usage of search engine.” [2]\n- “In CRAG, a public and accessible commercial web search API is adopted to generate a series of URL links for every query.^2 Moreover, we utilize the URL links to navigate web pages, transcribe their content, and employ the same knowledge refinement method as Section 4.4 to derive the relevant web knowledge, namely external knowledge. 5 Experiments We conducted experiments to extensively demonstrate CRAG’s adaptability to RAG-based approaches and its generalizability across both shortand long-form generation tasks.” [3]"
+          },
+          {
+            "id": "dev-7",
+            "correct": true,
+            "answer": "- “Flan-T5-XXL is trained with a sequences of 512 tokens (encoder and decoder).” [1]\n- “We experiment with Flan-T5-XXL (Raffel et al., 2020; Chung et al., 2022) and Flan-UL2 (Tay et al., 2023).” [2]\n- “Flan-UL2 is initially trained with sequences of 512 tokens (encoder and decoder), but is then pre-trained for an extra 100K steps with 1024 tokens (encoder and decoder) before instruction fine-tuning on sequences with 2048 tokens in the encoder and 512 tokens in the decoder.” [3]"
+          },
+          {
+            "id": "dev-8",
+            "correct": true,
+            "answer": "- “For example, “The World Cup” is the answer to the question “In 1986 Mexico scored as the first country to host this international sports competition twice.” As Jeopardy questions are precise, factual statements, generating Jeopardy questions conditioned on their answer entities constitutes a challenging knowledge-intensive generation task.” [1]\n- “Jeopardy is an unusual format that consists of trying to guess an entity from a fact about that entity.” [2]\n- “Here, RAG can rely on parametric knowledge to generate reasonable responses. 3.3 Jeopardy Question Generation To evaluate RAG’s generation abilities in a non-QA setting, we study open-domain question generation.” [3]"
+          }
+        ]
+      }
+    },
+    {
+      "chunk_tokens": 800,
+      "search": "hybrid",
+      "chunks": 124,
+      "threshold": 0.35,
+      "retrieval": {
+        "hit_rate@1": 0.5,
+        "hit_rate@3": 0.85,
+        "hit_rate@5": 0.9,
+        "mrr@10": 0.67,
+        "hit_rate@2500_tokens": 0.85,
+        "ranks": {
+          "rag-1": 1,
+          "rag-2": null,
+          "rag-3": 4,
+          "rag-4": 3,
+          "rag-5": 1,
+          "litm-1": 1,
+          "litm-2": 7,
+          "litm-3": 2,
+          "litm-4": 2,
+          "hyde-1": 1,
+          "hyde-2": 2,
+          "hyde-3": 1,
+          "hyde-4": 1,
+          "hyde-5": 1,
+          "ragas-1": 3,
+          "ragas-2": 1,
+          "ragas-3": 1,
+          "crag-1": 1,
+          "crag-2": 2,
+          "crag-3": 3
+        }
+      },
+      "extractive": {
+        "correct_answers": 0.6,
+        "faithfulness": 1,
+        "answer_relevance": 0.655,
+        "wrongly_refused": 0.05,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.6,
+        "retrieval_ms_median": 4.6,
+        "total_ms_median": 325.6,
+        "total_ms_max": 635.0,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "rag-1",
+            "correct": true,
+            "answer": "- “To demonstrate, we build an index using the DrQA \\[5\\] Wikipedia dump from December 2016 and compare outputs from RAG using this index to the newer index from our main results (December 2018).” [1]\n- “Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.” [2]\n- “If a retrieved result is as short as one or two sentences, it is regarded as an individual strip, otherwise, retrieval documents are required to be split into smaller units which generally consist of a few sentences according to the total length.” [3]"
+          },
+          {
+            "id": "rag-2",
+            "correct": false,
+            "answer": "- “In the following, we formally introduce both models and then describe the pη and pθ components, as well as the training and decoding procedure. 2.1 Models RAG-Sequence Model The RAG-Sequence model uses the same retrieved document to generate the complete sequence.” [1]\n- “We build RAG models where the parametric memory is a pre-trained seq2seq transformer, and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever.” [2]\n- “In these cases, once retrieval had collapsed, the generator would learn to ignore the documents, and the RAG model would perform equivalently to BART.” [3]"
+          },
+          {
+            "id": "rag-3",
+            "correct": false,
+            "answer": "- “In one approach, RAG-Sequence, the model uses the same document to predict each target token.” [1]\n- “Table 5 shows that RAG-Sequence’s generations are more diverse than RAG-Token’s, and both are significantly more diverse than BART without needing any diversity-promoting decoding.” [2]\n- “Concretely, the top K documents are retrieved using the retriever, and then the generator produces a distribution for the next output token for each document, before marginalizing, and repeating the process with the following output token, Formally, we define: pRAG-Token(y\\|x) ≈ N Y i X z∈top-k(p(·\\|x)) pη(z\\|x)pθ(yi\\|x, z, y1:i−1) Finally, we note that RAG can be used for sequence classification tasks by considering the target class as a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent. 2.2 Retriever: DPR The retrieval component pη(z\\|x) is based on DPR \\[26\\].” [3]"
+          },
+          {
+            "id": "rag-4",
+            "correct": true,
+            "answer": "- “This shows we can update RAG’s world knowledge by simply replacing its non-parametric memory.” [1]\n- “Index hot-swapping An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time.” [2]\n- “Finally, we demonstrate that the non-parametric memory can be replaced to update the models’ knowledge as the world changes.^1 2 Methods We explore RAG models, which use the input sequence x to retrieve text documents z and use them as additional context when generating the target sequence y.” [3]"
+          },
+          {
+            "id": "rag-5",
+            "correct": true,
+            "answer": "- “We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERTq and the BART generator. 2.5 Decoding At test time, RAG-Sequence and RAG-Token require different ways to approximate arg maxy p(y\\|x).” [1]\n- “G Parameters Our RAG models contain the trainable parameters for the BERT-base query and document encoder of DPR, with 110M parameters each (although we do not train the document encoder ourselves) and 406M trainable parameters from BART-large, 406M parameters, making a total of 626M trainable 18” [2]\n- “Updating the document encoder BERTd during training is costly as it requires the document index to be periodically updated as REALM does during pre-training \\[20\\].” [3]"
+          },
+          {
+            "id": "litm-1",
+            "correct": false,
+            "answer": "- “If language models can robustly use information within long input contexts, then their performance should be minimally affected by the position of the relevant information in the input context.” [1]\n- “In particular, our experiments make controlled changes to the input context size and the position of the relevant information within the input context and study their effects on language model performance.” [2]\n- “We find that changing the position of relevant information in the input context can substantially affect model performance, indicating that current language models do not robustly access and use information in long input contexts.” [3]"
+          },
+          {
+            "id": "litm-2",
+            "correct": true,
+            "answer": "- “For example, GPT-3.5- Turbo’s multi-document QA performance can drop by more than 20%—in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closedbook performance; 56.1%).” [1]\n- “G.1 10 Total Retrieved Documents Model Index 0 Index 4 Index 9 Claude-1.3 62.9% 58.3% 59.7% Claude-1.3 (100K) 63.1% 58.3% 59.7% GPT-3.5-Turbo 76.8% 61.2% 62.4% GPT-3.5-Turbo (16K) 76.9% 61.0% 62.5% MPT-30B-Instruct 60.2% 56.2% 59.7% LongChat-13B (16K) 72.1% 58.9% 58.5% Table 5: Model performance when evaluated on the multi-document QA task with 10 total retrieved documents.” [2]\n- “G.2 20 Total Retrieved Documents Model Index 0 Index 4 Index 9 Index 14 Index 19 Claude-1.3 59.9% 55.9% 56.8% 57.2% 60.1% Claude-1.3 (100K) 59.8% 55.9% 57.0% 57.4% 60.0% GPT-3.5-Turbo 75.8% 57.2% 53.8% 55.4% 63.2% GPT-3.5-Turbo (16K) 75.7% 57.3% 54.1% 55.4% 63.1% MPT-30B-Instruct 53.7% 51.8% 52.2% 52.7% 56.3% LongChat-13B (16K) 68.6% 57.4% 55.3% 52.5% 55.0% Table 6: Model performance when evaluated on the multi-document QA task with 20 total retrieved documents.” [3]"
+          },
+          {
+            "id": "litm-3",
+            "correct": true,
+            "answer": "- “Our synthetic key-value retrieval task shares similar goals with the Little Retrieval Test of Papailiopoulos et al.” [1]\n- “We study this question with a synthetic key-value retrieval task, which is designed to provide a minimal testbed for the basic ability to retrieve matching tokens from an input context. 3.1 Experimental Setup In our synthetic key-value retrieval task, the inputs are (i) a string-serialized JSON object with k keyvalue pairs, where each of the keys and values are unique, randomly-generated UUIDs and (ii) a key within the aforementioned JSON object.” [2]\n- “Although some models perform the synthetic key-value retrieval task perfectly, other models struggle to simply retrieve matching tokens that occur in the middle of their input context and continue to exhibit a U-shaped performance curve.” [3]"
+          },
+          {
+            "id": "litm-4",
+            "correct": true,
+            "answer": "- “For example, GPT-3.5- Turbo’s multi-document QA performance can drop by more than 20%—in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closedbook performance; 56.1%).” [1]\n- “We use the OpenAI API to experiment with GPT-3.5-Turbo and GPT-3.5-Turbo” [2]\n- “In the closed-book setting, models are not given any documents in their input context, and must rely on their parametric memory to generate the correct answer.” [3]"
+          },
+          {
+            "id": "hyde-1",
+            "correct": true,
+            "answer": "- “In comparison, the concept of relevance in HyDE is captured by an NLG model and the language generation process.” [1]\n- “First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document.” [2]\n- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [3]"
+          },
+          {
+            "id": "hyde-2",
+            "correct": false,
+            "answer": "I don't know. The uploaded documents don't contain enough evidence to answer this."
+          },
+          {
+            "id": "hyde-3",
+            "correct": false,
+            "answer": "- “Since HyDE and mContrieverFT use similar contrastive encoders, we hypothesize this is because the non-English languages we considered are under-trained in both pre-training and instruction learning stages. 5 Analysis The generative LLM and contrastive encoder make up the backbone of HyDE.” [1]\n- “In comparison, the concept of relevance in HyDE is captured by an NLG model and the language generation process.” [2]\n- “We can only tentatively hypothesize that training techniques may have also played some role in the performance difference. 5.2 HyDE with Fine-tuned Encoder To begin with, HyDE with fine-tuned encoder is not the intended usage: HyDE is more powerful and irreplaceable when few relevance labels are present.” [3]"
+          },
+          {
+            "id": "hyde-4",
+            "correct": true,
+            "answer": "- “HyDE is only outperformed by BM25 on one dataset, TREC-Covid but with a tiny 0.2 margin; in comparison, the underlying Contriever underperforms by more than 50%.” [1]\n- “While unsupervised Contriever can underperform the classical BM25 approach, HyDE outperforms BM25 by large margins.” [2]\n- “The ANCE model shows better ndcg@10 numbers than HyDE but lower recall, suggesting it may be biased to a subset of queries and/or relevant documents. 4.3 Low Resource Retrieval In Table 2, we show retrieval results on lowresource tasks from BEIR.” [3]"
+          },
+          {
+            "id": "hyde-5",
+            "correct": false,
+            "answer": "- “We expect the generative process to capture \"relevance\" by giving an example; the generated document is not real, can contain factual errors but is like a relevant document.” [1]\n- “The generated document is not real, can and is likely to be ungrounded factually (Brown et al., 2020; Thoppilan et al., 2022).” [2]\n- “Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed.” [3]"
+          },
+          {
+            "id": "ragas-1",
+            "correct": true,
+            "answer": "- “Faithfulness We say that the answer as(q) is faithful to the context c(q) if the claims that are made in the answer can be inferred from the context.” [1]\n- “For faithfulness, the RAGAs prediction are in general highly accurate.” [2]\n- “Our evaluation on WikiEval has shown that the predictions from RAGAs are closely aligned with human predictions, especially for faithfulness and answer relevance.” [3]"
+          },
+          {
+            "id": "ragas-2",
+            "correct": true,
+            "answer": "- “To construct the dataset, we first selected 50 Wikipedia pages covering events that have happened since the start of 2022^5.” [1]\n- “Since we are not aware of any publicly available datasets that could be used for this purpose, we created a new dataset, which we refer to as WikiEval^4.” [2]\n- “External Knowledge: Google Search API was adopted to search for the relevant URLs, top-k is set to 5, and pages from Wikipedia will be added preferentially.” [3]"
+          },
+          {
+            "id": "ragas-3",
+            "correct": true,
+            "answer": "- “The context relevance score is then computed as: CR = number of extracted sentences total number of sentences in c(q) (2) 4 The WikiEval Dataset To evaluate the proposed framework, we ideally need examples of question-context-answer triples which are annotated with human judgments.” [1]\n- “The relevance score is quantified into a total of three confidence degrees and then triggered the corresponding actions: {Correct, Incorrect, Ambiguous} (Section 4.3).” [2]\n- “The question is concatenated with each single document as the input, and the evaluator predicts the relevance score for each questiondocument pair individually.” [3]"
+          },
+          {
+            "id": "crag-1",
+            "correct": false,
+            "answer": "- “Essentially, a lightweight retrieval evaluator is to estimate and trigger three knowledge retrieval actions discriminately.” [1]\n- “The two confidence thresholds for triggering one of the three actions were set empirically.” [2]\n- “Based on the aforementioned confidence score for each retrieved document, three types of actions are designed and triggered accordingly where the upper and lower thresholds are set.” [3]"
+          },
+          {
+            "id": "crag-2",
+            "correct": true,
+            "answer": "- “Accuracy Our Retrieval Evaluator (T5-based) 84.3 ChatGPT 58.0 ChatGPT-CoT 62.4 ChatGPT-few-shot 64.7 Table 4: Evaluation of our retrieval evaluator and ChatGPT for the retrieval results on the PopQA dataset. external knowledge selection.” [1]\n- “Specifically, T5-large (Raffel et al., 2020) is adopted for initializing the retrieval evaluator and fine-tuned.” [2]\n- “The assessment accuracy on the PopQA dataset of our retrieval evaluator and the commercial LLM ChatGPT on the document retrieval results was shown in Table 4.” [3]"
+          },
+          {
+            "id": "crag-3",
+            "correct": false,
+            "answer": "- “This indicates that all retrieved documents are considered irrelevant, which are unhelpful for generation.” [1]\n- “If retrieved documents are irrelevant, the retrieval system can even exacerbate the factual error that LMs make.” [2]\n- “Generator Accurate Documents Inaccurate Documents Generator Figure 1: The examples show that a low-quality retriever is prone to introducing a substantial amount of irrelevant information, impeding the generators from acquiring accurate knowledge and potentially misleading them. the parametric knowledge they encapsulate (Zhang et al., 2023b; Muhlgay et al., 2023).” [3]"
+          }
+        ]
+      },
+      "calibration": {
+        "correct_answers": 0.875,
+        "faithfulness": 1,
+        "answer_relevance": 0.625,
+        "wrongly_refused": 0.0,
+        "refused_off_topic": 1,
+        "refused_near_topic": 0.75,
+        "retrieval_ms_median": 4.5,
+        "total_ms_median": 395.3,
+        "total_ms_max": 576.8,
+        "cost_usd_per_query": 0.0,
+        "per_question": [
+          {
+            "id": "dev-1",
+            "correct": true,
+            "answer": "- “For all experiments, we use a single Wikipedia dump for our non-parametric knowledge source.” [1]\n- “To demonstrate, we build an index using the DrQA \\[5\\] Wikipedia dump from December 2016 and compare outputs from RAG using this index to the newer index from our main results (December 2018).” [2]\n- “\\[26\\], we use the December 2018 dump.” [3]"
+          },
+          {
+            "id": "dev-2",
+            "correct": true,
+            "answer": "- “Evaluators indicated that BART was more factual than RAG in only 7.1% of cases, while RAG was more factual in 42.7% of cases, and both RAG and BART were factual in a further 17% of cases, clearly demonstrating the effectiveness of RAG on the task over a state-of-the-art generation model.” [1]\n- “Qualitatively, we find that RAG models hallucinate less and generate factually correct text more often than BART.” [2]\n- “Table 5 shows that RAG-Sequence’s generations are more diverse than RAG-Token’s, and both are significantly more diverse than BART without needing any diversity-promoting decoding.” [3]"
+          },
+          {
+            "id": "dev-3",
+            "correct": true,
+            "answer": "- “The full HyDE system is illustrated in Figure 1. 4 Experiments 4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al.” [1]\n- “HyDE serves all types of queries without changing the underlying GPT-3 and Contriever/mContriever models. to human intent to follow instructions.” [2]\n- “Nevertheless, in Table 3, we still find HyDE able to improve the mContriever model.” [3]"
+          },
+          {
+            "id": "dev-4",
+            "correct": false,
+            "answer": "- “To put the results in context, we compare our proposed metrics (shown as RAGAs in Table 1) with two baseline methods.” [1]\n- “With RAGAS, we put forward a suite of metrics which can be used to evaluate these different dimensions without having to rely on ground truth human annotations.” [2]\n- “Readers can refer to Appendix B.1 for more details. 5.2 Baselines We primarily compared CRAG with both approaches without and with retrieval, where the latter consists of standard RAG and advanced RAG.” [3]"
+          },
+          {
+            "id": "dev-5",
+            "correct": true,
+            "answer": "- “With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents.” [1]\n- “A retrieval evaluator is constructed to evaluate the relevance of the retrieved documents to the input, and estimate a confidence degree based on which different knowledge retrieval actions of {Correct, Incorrect, Ambiguous} can be triggered. every question, there are generally 10 documents retrieved.” [2]\n- “The question is concatenated with each single document as the input, and the evaluator predicts the relevance score for each questiondocument pair individually.” [3]"
+          },
+          {
+            "id": "dev-6",
+            "correct": true,
+            "answer": "- “Specifically, the inputs are rewritten into queries composed of keywords by ChatGPT to mimic the daily usage of search engine.” [1]\n- “With the further leverage of web search and optimized knowledge utilization, CRAG has significantly improved the ability of automatic self-correction and efficient utilization of retrieved documents.” [2]\n- “In CRAG, a public and accessible commercial web search API is adopted to generate a series of URL links for every query.^2 Moreover, we utilize the URL links to navigate web pages, transcribe their content, and employ the same knowledge refinement method as Section 4.4 to derive the relevant web knowledge, namely external knowledge. 5 Experiments We conducted experiments to extensively demonstrate CRAG’s adaptability to RAG-based approaches and its generalizability across both shortand long-form generation tasks.” [3]"
+          },
+          {
+            "id": "dev-7",
+            "correct": true,
+            "answer": "- “Flan-T5-XXL is trained with a sequences of 512 tokens (encoder and decoder).” [1]\n- “We experiment with Flan-T5-XXL (Raffel et al., 2020; Chung et al., 2022) and Flan-UL2 (Tay et al., 2023).” [2]\n- “Flan-UL2 is initially trained with sequences of 512 tokens (encoder and decoder), but is then pre-trained for an extra 100K steps with 1024 tokens (encoder and decoder) before instruction fine-tuning on sequences with 2048 tokens in the encoder and 512 tokens in the decoder.” [3]"
+          },
+          {
+            "id": "dev-8",
+            "correct": true,
+            "answer": "- “For example, “The World Cup” is the answer to the question “In 1986 Mexico scored as the first country to host this international sports competition twice.” As Jeopardy questions are precise, factual statements, generating Jeopardy questions conditioned on their answer entities constitutes a challenging knowledge-intensive generation task.” [1]\n- “Jeopardy is an unusual format that consists of trying to guess an entity from a fact about that entity.” [2]\n- “Here, RAG can rely on parametric knowledge to generate reasonable responses. 3.3 Jeopardy Question Generation To evaluate RAG’s generation abilities in a non-QA setting, we study open-domain question generation.” [3]"
+          }
+        ]
+      }
+    }
+  ]
+}

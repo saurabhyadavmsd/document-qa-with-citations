@@ -1,0 +1,559 @@
+{
+  "calibration": {
+    "answerable": [
+      {
+        "id": "dev-1",
+        "file": "rag.pdf",
+        "question": "Which Wikipedia dump does the RAG paper use?",
+        "expected_answer": "The December 2018 dump.",
+        "evidence": [
+          "we use the December 2018 dump"
+        ],
+        "answer_must_contain": [
+          [
+            "December 2018"
+          ]
+        ]
+      },
+      {
+        "id": "dev-2",
+        "file": "rag.pdf",
+        "question": "In what share of cases was RAG judged more factual than BART?",
+        "expected_answer": "42.7% of cases.",
+        "evidence": [
+          "RAG was more factual in 42.7% of cases"
+        ],
+        "answer_must_contain": [
+          [
+            "42.7%"
+          ]
+        ]
+      },
+      {
+        "id": "dev-3",
+        "file": "hyde.pdf",
+        "question": "Which GPT-3 model is used to implement HyDE?",
+        "expected_answer": "InstructGPT, text-davinci-003.",
+        "evidence": [
+          "text-davinci-003"
+        ],
+        "answer_must_contain": [
+          [
+            "davinci-003",
+            "InstructGPT"
+          ]
+        ]
+      },
+      {
+        "id": "dev-4",
+        "file": "ragas.pdf",
+        "question": "Which baselines are compared with the RAGAS metrics?",
+        "expected_answer": "GPT Score and GPT Ranking.",
+        "evidence": [
+          "shown as GPT Score, we ask ChatGPT"
+        ],
+        "answer_must_contain": [
+          [
+            "GPT Score"
+          ],
+          [
+            "GPT Ranking"
+          ]
+        ]
+      },
+      {
+        "id": "dev-5",
+        "file": "crag.pdf",
+        "question": "How many documents are retrieved per question in CRAG?",
+        "expected_answer": "Generally 10.",
+        "evidence": [
+          "there are generally 10 documents retrieved"
+        ],
+        "answer_must_contain": [
+          [
+            "10"
+          ]
+        ]
+      },
+      {
+        "id": "dev-6",
+        "file": "crag.pdf",
+        "question": "How are inputs rewritten before the web search in CRAG?",
+        "expected_answer": "ChatGPT rewrites them into keyword queries.",
+        "evidence": [
+          "rewritten into queries composed of keywords by ChatGPT"
+        ],
+        "answer_must_contain": [
+          [
+            "keywords"
+          ]
+        ]
+      },
+      {
+        "id": "dev-7",
+        "file": "lost-in-the-middle.pdf",
+        "question": "What sequence length was Flan-T5-XXL trained with?",
+        "expected_answer": "512 tokens.",
+        "evidence": [
+          "Flan-T5-XXL is trained with a sequences of 512 tokens"
+        ],
+        "answer_must_contain": [
+          [
+            "512"
+          ]
+        ]
+      },
+      {
+        "id": "dev-8",
+        "file": "rag.pdf",
+        "question": "How is a Jeopardy question different from a normal question?",
+        "expected_answer": "It asks you to guess an entity from a fact about that entity.",
+        "evidence": [
+          "trying to guess an entity from a fact about that entity"
+        ],
+        "answer_must_contain": [
+          [
+            "guess an entity"
+          ]
+        ]
+      }
+    ],
+    "unanswerable": [
+      {
+        "id": "dev-u1",
+        "kind": "off_topic",
+        "question": "What is the capital of Australia?"
+      },
+      {
+        "id": "dev-u2",
+        "kind": "off_topic",
+        "question": "How do I bake sourdough bread?"
+      },
+      {
+        "id": "dev-u3",
+        "kind": "off_topic",
+        "question": "What is our company's parental leave policy?"
+      },
+      {
+        "id": "dev-u4",
+        "kind": "off_topic",
+        "question": "Who won the football World Cup in 2018?"
+      },
+      {
+        "id": "dev-u5",
+        "kind": "near_topic",
+        "question": "How many GPUs were used to train LLaMA 3?"
+      },
+      {
+        "id": "dev-u6",
+        "kind": "near_topic",
+        "question": "What is the monthly price of a Pinecone vector database?"
+      },
+      {
+        "id": "dev-u7",
+        "kind": "near_topic",
+        "question": "What learning rate was used to train GPT-4?"
+      },
+      {
+        "id": "dev-u8",
+        "kind": "near_topic",
+        "question": "How do I fine-tune Mistral with LoRA?"
+      }
+    ]
+  },
+  "test": {
+    "answerable": [
+      {
+        "id": "rag-1",
+        "file": "rag.pdf",
+        "question": "How is Wikipedia split up to build the retrieval index in the RAG paper, and how many documents does that give?",
+        "expected_answer": "Each article is split into disjoint 100-word chunks, 21M documents in total.",
+        "evidence": [
+          "disjoint 100-word chunks"
+        ],
+        "answer_must_contain": [
+          [
+            "100-word"
+          ],
+          [
+            "21M"
+          ]
+        ]
+      },
+      {
+        "id": "rag-2",
+        "file": "rag.pdf",
+        "question": "Which pre-trained model is the generator in RAG, and how many parameters does it have?",
+        "expected_answer": "BART-large, with 400M parameters.",
+        "evidence": [
+          "seq2seq transformer [58] with 400M parameters"
+        ],
+        "answer_must_contain": [
+          [
+            "BART"
+          ],
+          [
+            "400M"
+          ]
+        ]
+      },
+      {
+        "id": "rag-3",
+        "file": "rag.pdf",
+        "question": "What is the difference between RAG-Sequence and RAG-Token?",
+        "expected_answer": "RAG-Sequence uses the same retrieved document for the whole output. RAG-Token can use a different document for each token.",
+        "evidence": [
+          "the model uses the same document to predict each target token",
+          "uses the same retrieved document to generate the complete sequence",
+          "can draw a different latent document for each target token"
+        ],
+        "answer_must_contain": [
+          [
+            "same document",
+            "same retrieved document"
+          ],
+          [
+            "different document",
+            "different latent document"
+          ]
+        ]
+      },
+      {
+        "id": "rag-4",
+        "file": "rag.pdf",
+        "question": "How can the world knowledge of a RAG model be updated without retraining it?",
+        "expected_answer": "By replacing its non-parametric memory, the document index.",
+        "evidence": [
+          "simply replacing its non-parametric memory",
+          "non-parametric memory can be replaced to update"
+        ],
+        "answer_must_contain": [
+          [
+            "replacing its non-parametric memory",
+            "memory can be replaced",
+            "replacing the document index",
+            "replacing the index"
+          ]
+        ]
+      },
+      {
+        "id": "rag-5",
+        "file": "rag.pdf",
+        "question": "Why is the document encoder kept fixed while RAG is trained?",
+        "expected_answer": "Updating it is costly, because the document index would have to be rebuilt periodically, and it isn't needed for strong performance.",
+        "evidence": [
+          "requires the document index to be periodically updated"
+        ],
+        "answer_must_contain": [
+          [
+            "costly",
+            "expensive"
+          ]
+        ]
+      },
+      {
+        "id": "litm-1",
+        "file": "lost-in-the-middle.pdf",
+        "question": "Where in the input context should relevant information be placed for the best language model performance?",
+        "expected_answer": "At the very beginning or the end, not in the middle.",
+        "evidence": [
+          "performance is often highest when relevant information occurs at the beginning or end",
+          "performance is highest when relevant information occurs at the very beginning",
+          "performance is higher when relevant information occurs at the beginning or end"
+        ],
+        "answer_must_contain": [
+          [
+            "beginning",
+            "start"
+          ],
+          [
+            "end"
+          ]
+        ]
+      },
+      {
+        "id": "litm-2",
+        "file": "lost-in-the-middle.pdf",
+        "question": "How much does GPT-3.5-Turbo improve when it gets 50 retrieved documents instead of 20?",
+        "expected_answer": "Only by about 1.5%.",
+        "evidence": [
+          "using 50 documents instead of 20 retrieved documents only marginally improves",
+          "Using more than 20 retrieved documents only marginally improves reader performance"
+        ],
+        "answer_must_contain": [
+          [
+            "1.5%"
+          ]
+        ]
+      },
+      {
+        "id": "litm-3",
+        "file": "lost-in-the-middle.pdf",
+        "question": "What are the keys and values in the synthetic key-value retrieval task?",
+        "expected_answer": "Unique, randomly generated 128-bit UUIDs.",
+        "evidence": [
+          "randomly-generated UUIDs",
+          "All keys and values are 128-bit UUIDs"
+        ],
+        "answer_must_contain": [
+          [
+            "UUID"
+          ]
+        ]
+      },
+      {
+        "id": "litm-4",
+        "file": "lost-in-the-middle.pdf",
+        "question": "What accuracy does GPT-3.5-Turbo reach in the closed-book setting, without any documents?",
+        "expected_answer": "56.1%.",
+        "evidence": [
+          "closed-book setting; 56.1%",
+          "closedbook performance; 56.1%",
+          "GPT-3.5-Turbo 56.1% 88.3%"
+        ],
+        "answer_must_contain": [
+          [
+            "56.1%"
+          ]
+        ]
+      },
+      {
+        "id": "hyde-1",
+        "file": "hyde.pdf",
+        "question": "What does HyDE instruct the language model to write for a query?",
+        "expected_answer": "A hypothetical document that answers the question.",
+        "evidence": [
+          "write a document that answers the question",
+          "write a paragraph that answers the question"
+        ],
+        "answer_must_contain": [
+          [
+            "hypothetical document",
+            "document that answers",
+            "paragraph that answers"
+          ]
+        ]
+      },
+      {
+        "id": "hyde-2",
+        "file": "hyde.pdf",
+        "question": "Which sampling temperature does HyDE use for InstructGPT?",
+        "expected_answer": "0.7, the OpenAI playground default.",
+        "evidence": [
+          "default temperature of 0.7"
+        ],
+        "answer_must_contain": [
+          [
+            "0.7"
+          ]
+        ]
+      },
+      {
+        "id": "hyde-3",
+        "file": "hyde.pdf",
+        "question": "Which non-English languages is HyDE evaluated on?",
+        "expected_answer": "Swahili, Korean, Japanese and Bengali.",
+        "evidence": [
+          "we consider Swahili, Korean, Japanese, and Bengali"
+        ],
+        "answer_must_contain": [
+          [
+            "Swahili"
+          ],
+          [
+            "Korean"
+          ],
+          [
+            "Japanese"
+          ],
+          [
+            "Bengali"
+          ]
+        ]
+      },
+      {
+        "id": "hyde-4",
+        "file": "hyde.pdf",
+        "question": "On which low-resource dataset does BM25 beat HyDE?",
+        "expected_answer": "TREC-Covid.",
+        "evidence": [
+          "only outperformed by BM25 on one dataset"
+        ],
+        "answer_must_contain": [
+          [
+            "Covid"
+          ]
+        ]
+      },
+      {
+        "id": "hyde-5",
+        "file": "hyde.pdf",
+        "question": "Why can a generated document that contains factual errors still help HyDE's retrieval?",
+        "expected_answer": "The encoder's dense bottleneck acts as a lossy compressor that filters out the hallucinated details.",
+        "evidence": [
+          "dense bottleneck to serve a lossy compressor",
+          "serves as a lossy compressor"
+        ],
+        "answer_must_contain": [
+          [
+            "lossy compressor",
+            "filtered out",
+            "filters out"
+          ]
+        ]
+      },
+      {
+        "id": "ragas-1",
+        "file": "ragas.pdf",
+        "question": "How does RAGAS define a faithful answer?",
+        "expected_answer": "The claims in the answer can be inferred from the retrieved context.",
+        "evidence": [
+          "the claims that are made in the answer can be inferred from the context",
+          "the answer should be grounded in the given context"
+        ],
+        "answer_must_contain": [
+          [
+            "inferred from the context",
+            "grounded in the given context"
+          ]
+        ]
+      },
+      {
+        "id": "ragas-2",
+        "file": "ragas.pdf",
+        "question": "How many Wikipedia pages were selected to construct the WikiEval dataset?",
+        "expected_answer": "50 pages about events since the start of 2022.",
+        "evidence": [
+          "we first selected 50 Wikipedia pages"
+        ],
+        "answer_must_contain": [
+          [
+            "50"
+          ]
+        ]
+      },
+      {
+        "id": "ragas-3",
+        "file": "ragas.pdf",
+        "question": "How is the context relevance score computed?",
+        "expected_answer": "The number of extracted relevant sentences divided by the total number of sentences in the context.",
+        "evidence": [
+          "number of extracted sentences total number of sentences"
+        ],
+        "answer_must_contain": [
+          [
+            "extracted sentences"
+          ],
+          [
+            "total number of sentences"
+          ]
+        ]
+      },
+      {
+        "id": "crag-1",
+        "file": "crag.pdf",
+        "question": "Which three actions can CRAG trigger based on the confidence of the retrieval evaluator?",
+        "expected_answer": "Correct, Incorrect and Ambiguous.",
+        "evidence": [
+          "knowledge retrieval actions of {Correct, Incorrect, Ambiguous}",
+          "three types of actions are designed",
+          "Confidence has 3 optional values"
+        ],
+        "answer_must_contain": [
+          [
+            "Correct"
+          ],
+          [
+            "Incorrect"
+          ],
+          [
+            "Ambiguous"
+          ]
+        ]
+      },
+      {
+        "id": "crag-2",
+        "file": "crag.pdf",
+        "question": "What accuracy does the T5-based retrieval evaluator reach on PopQA?",
+        "expected_answer": "84.3%, against 58.0% to 64.7% for ChatGPT.",
+        "evidence": [
+          "Our Retrieval Evaluator (T5-based) 84.3"
+        ],
+        "answer_must_contain": [
+          [
+            "84.3"
+          ]
+        ]
+      },
+      {
+        "id": "crag-3",
+        "file": "crag.pdf",
+        "question": "What does CRAG do when all of the retrieved documents are irrelevant?",
+        "expected_answer": "It searches the web for complementary external knowledge.",
+        "evidence": [
+          "seek complementary external knowledge if the retrieved results are all assumed irrelevant",
+          "large-scale web searches are utilized as an extension"
+        ],
+        "answer_must_contain": [
+          [
+            "web search",
+            "searches the web",
+            "external knowledge"
+          ]
+        ]
+      }
+    ],
+    "unanswerable": [
+      {
+        "id": "un-1",
+        "kind": "off_topic",
+        "question": "What is the notice period in my employment contract?"
+      },
+      {
+        "id": "un-2",
+        "kind": "off_topic",
+        "question": "What is the boiling point of ethanol?"
+      },
+      {
+        "id": "un-3",
+        "kind": "off_topic",
+        "question": "How do I reset my router password?"
+      },
+      {
+        "id": "un-4",
+        "kind": "off_topic",
+        "question": "Who is the CEO of OpenAI?"
+      },
+      {
+        "id": "un-5",
+        "kind": "off_topic",
+        "question": "At what temperature should I cook salmon?"
+      },
+      {
+        "id": "un-6",
+        "kind": "near_topic",
+        "question": "How much does Claude Opus cost per million tokens?"
+      },
+      {
+        "id": "un-7",
+        "kind": "near_topic",
+        "question": "How large is the context window of Gemini 1.5 Pro?"
+      },
+      {
+        "id": "un-8",
+        "kind": "near_topic",
+        "question": "Which vector database does the CRAG paper recommend for production?"
+      },
+      {
+        "id": "un-9",
+        "kind": "near_topic",
+        "question": "What BLEU score does RAG reach on WMT14 English-German translation?"
+      },
+      {
+        "id": "un-10",
+        "kind": "near_topic",
+        "question": "How many GPU hours did it take to train the RAG model?"
+      }
+    ]
+  }
+}
