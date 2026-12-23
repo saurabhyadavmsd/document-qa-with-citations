@@ -1,0 +1,8 @@
+streamlit>=1.50,<2
+chromadb>=1.5,<2
+pymupdf>=1.24
+langchain-text-splitters>=1.0,<2
+tokenizers>=0.20,<1  # chromadb still uses the 0.x API
+numpy>=1.26
+anthropic>=2.25,<3
+rank-bm25>=0.2.2

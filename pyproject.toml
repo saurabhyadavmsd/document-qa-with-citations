@@ -1,0 +1,16 @@
+[project]
+name = "docqa"
+version = "1.0.0"
+description = "Document Q&A with file-and-page citations and a refusal rule"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
