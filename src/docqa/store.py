@@ -1,12 +1,15 @@
 """Step 3 and the retrieval half of step 4: Chroma vector search plus BM25 keyword search."""
 
 import re
+import threading
 import uuid
 import weakref
 from dataclasses import dataclass
+from functools import lru_cache
 
 import chromadb
 import numpy as np
+from chromadb.api import ClientAPI
 from chromadb.config import Settings as ChromaSettings
 from rank_bm25 import BM25Okapi
 
@@ -41,12 +44,30 @@ class Hit:
     score: float  # cosine similarity, higher is better
 
 
+_client_lock = threading.Lock()
+
+
+def get_client() -> ClientAPI:
+    """Return the one Chroma client of this process.
+
+    Creating Chroma clients is not thread-safe: when two chat sessions open at the same
+    moment, one of them can crash. So a single client is created, one thread at a time.
+    """
+    with _client_lock:
+        return _create_client()
+
+
+@lru_cache(maxsize=1)
+def _create_client() -> ClientAPI:
+    return chromadb.EphemeralClient(ChromaSettings(anonymized_telemetry=False))
+
+
 class VectorStore:
     """One private in-memory collection. Uploaded documents are never written to disk."""
 
     def __init__(self, embedder: Embedder) -> None:
         self.embedder = embedder
-        self._client = chromadb.EphemeralClient(ChromaSettings(anonymized_telemetry=False))
+        self._client = get_client()
         self._name = f"docs-{uuid.uuid4().hex}"
         self._collection = self._client.create_collection(
             self._name,

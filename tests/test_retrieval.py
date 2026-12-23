@@ -1,3 +1,8 @@
+import os
+import subprocess
+import sys
+from pathlib import Path
+
 import numpy as np
 
 from docqa.embeddings import WINDOW_TOKENS
@@ -41,6 +46,25 @@ def test_two_stores_do_not_share_documents(embedder):
     one.add([Chunk("1", "private.pdf", 1, "Secret text.")])
     assert len(one) == 1
     assert two.search("secret", 5) == []
+
+
+def test_sessions_can_start_at_the_same_moment():
+    """Runs in a new process, because the crash only happened on the very first start."""
+    code = """
+import threading
+from docqa.store import VectorStore
+gate, stores = threading.Barrier(16), []
+def start():
+    gate.wait()
+    stores.append(VectorStore(None))
+threads = [threading.Thread(target=start) for _ in range(16)]
+[t.start() for t in threads]
+[t.join() for t in threads]
+assert len(stores) == 16, len(stores)
+"""
+    src = Path(__file__).resolve().parents[1] / "src"
+    env = {**os.environ, "PYTHONPATH": str(src)}
+    subprocess.run([sys.executable, "-c", code], env=env, check=True, timeout=60)
 
 
 def test_fusion_prefers_what_both_rankings_like():
