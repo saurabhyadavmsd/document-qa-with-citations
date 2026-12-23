@@ -75,8 +75,9 @@ flowchart LR
 
 - MiniLM reads only 256 tokens and silently ignores the rest, so half of every 500-token chunk
   was at risk of never being indexed. Long chunks are now embedded in windows and averaged.
-- Vector search alone missed exact terms such as "0.7" or "WikiEval". Adding keyword search
-  raised hit rate@5 from 65% to 100%.
+- Vector search alone left the right chunk out of the top 5 for 7 of 20 questions, for example
+  the one about 100-word Wikipedia chunks. Adding keyword search raised hit rate@5 from 65% to
+  100%.
 
 ![The app refuses a question that the documents cannot answer](docs/refusal.png)
 
@@ -105,9 +106,9 @@ python evals/run_retrieval.py   # rebuilds the tables above, about 2 minutes
 
 ### Deploy for free
 
-On [Streamlit Community Cloud](https://share.streamlit.io), choose **Create app**, pick this
-repository, branch `main` and file `app.py`, and select Python 3.12 or newer under the advanced
-settings. No secrets are needed.
+[Open the pre-filled deploy page](https://share.streamlit.io/deploy?repository=saurabhyadavmsd/document-qa-with-citations&branch=main&mainModule=app.py)
+on Streamlit Community Cloud, select Python 3.12 or newer under **Advanced settings**, and click
+**Deploy**. No secrets are needed.
 
 ### Optional: answers written by Claude
 
